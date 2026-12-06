@@ -1,47 +1,47 @@
-# SENSE – Parameter-Change Agent
+# SENSE – Parametre Değişikliği Ajanı
 
-A planning agent that tells you whether each parameter change in your supply plan actually paid off. It's part of SENSE, my personal multi-agent system for planning work.
+Tedarik planınızdaki her parametre değişikliğinin gerçekten işe yarayıp yaramadığını söyleyen bir planlama ajanı. İş planlaması için geliştirdiğim kişisel çok ajanlı sistem SENSE'in bir parçası.
 
-## The problem
+## Sorun
 
-Forecast Value Added (FVA) checks whether planner edits to the forecast improve accuracy. But a lot of planner judgement never touches the forecast. It goes into parameters: buffer / days of cover, safety stock, lead time. Those changes move real stock and real money, and standard FVA doesn't see them.
+Tahmin Değeri Katkısı (FVA), planlamacıların tahminde yaptığı düzenlemelerin doğruluğu artırıp artırmadığını kontrol eder. Ancak planlamacıların pek çok kararı tahmine hiç yansımaz. Bu kararlar parametrelere işlenir: tampon / stokta bulunma günü, güvenlik stoğu, tedarik süresi. Bu değişiklikler gerçek stoğu ve gerçek parayı etkiler; standart FVA bunları göremez.
 
-## What the agent does
+## Ajan ne yapar?
 
-- Finds parameter changes that add demand the forecast doesn't show.
-- Gives each change a verdict on its real outcome: **paid off** or **did not pay off**, in units and in dollars.
-- Puts its own recommended quantity next to the planner's and shows the profit / loss of both.
-- Measures forecast value added at product × store level.
-- Works with whatever data a company has. If a table is missing, it skips that analysis and says so instead of failing.
+- Tahminde görünmeyen talebi ekleyen parametre değişikliklerini bulur.
+- Her değişikliğin gerçek sonucunu bir kararla belirtir: **işe yaradı** veya **işe yaramadı**; sonucu adet ve dolar cinsinden gösterir.
+- Kendi önerdiği miktarı planlamacının miktarının yanında sunar ve ikisinin de kârını / zararını gösterir.
+- Tahmine değer katkısını ürün × mağaza düzeyinde ölçer.
+- Şirketin elindeki verilerle çalışır. Bir tablo eksikse, analiz başarısız olmak yerine o analizi atlar ve bunu belirtir.
 
-## Why it matters
+## Neden önemli?
 
-- Shows the stock and the money tied up by parameter changes that didn't sell.
-- Gives planners a defensible number rather than just an alarm.
-- Covers the gap between forecast-side analysis and supply-side decisions.
+- Satılmayan parametre değişikliklerinin yol açtığı stok ve bağlı kalan parayı gösterir.
+- Planlamacılara yalnızca bir uyarı değil, savunulabilir bir ölçüm sunar.
+- Tahmin odaklı analiz ile tedarik kararları arasındaki boşluğu kapatır.
 
-## Where it can be used
+## Nerelerde kullanılabilir?
 
-- Retail and apparel / footwear replenishment and allocation teams.
-- S&OP / IBP reviews: which overrides and parameter changes are worth keeping.
-- Next to planning platforms (o9, Kinaxis, SAP IBP, Blue Yonder) as a diagnostic layer, without changing the platform.
+- Perakende ve giyim / ayakkabı ikmal ve tahsis ekiplerinde.
+- S&OP / IBP değerlendirmelerinde: hangi tahmin düzeltmelerinin ve parametre değişikliklerinin korunmaya değer olduğunu belirlemek için.
+- Planlama platformlarının (o9, Kinaxis, SAP IBP, Blue Yonder) yanında, platformu değiştirmeden bir tanılama katmanı olarak.
 
-## First results – open data
+## İlk sonuçlar – açık veriler
 
-Data: Mendeley "Retail Transactions and Stocks Data" (CC BY 4.0), footwear and apparel, 40 stores, 36 weeks, tested at subcategory × store level (765 series).
-Real: sales, stock, unit cost and price. **Simulated:** planner and parameter changes (public data has none). **Derived:** shipments, from stock movement. Each change is measured over 2 weeks after the product reaches the store. Amounts are in USD.
+Veri: Mendeley "Retail Transactions and Stocks Data" (CC BY 4.0), ayakkabı ve giyim, 40 mağaza, 36 hafta; alt kategori × mağaza düzeyinde (765 seri) test edildi.
+Gerçek veriler: satış, stok, birim maliyeti ve fiyat. **Simüle edilen:** planlamacı ve parametre değişiklikleri (açık verilerde gerçek değişiklik kayıtları yok). **Türetilen:** stok hareketinden hesaplanan sevkiyatlar. Her değişiklik, ürün mağazaya ulaştıktan sonraki 2 haftalık dönemde ölçülür. Tutarlar USD cinsindendir.
 
-- 184 parameter increases measured: none sold an extra unit within 2 weeks.
-- 112 never reached the shelf (no shipment that week).
-- The 72 that reached the shelf added 160 units that didn't sell: **$7,275 tied up at cost**. Those stores already held more than 20 weeks of sales (median 22).
-- Agent vs. planner quantity (test): agent better in 69 of 179 scored cases, equal in 85, worse in 25.
+- Ölçülen 184 parametre artışının hiçbiri 2 hafta içinde ek bir birim satış sağlamadı.
+- 112'si rafa hiç ulaşmadı (o hafta sevkiyat yapılmadı).
+- Rafa ulaşan 72 değişiklik, satılmayan 160 birim ekledi: **maliyeti üzerinden 7.275 $ bağlı kaldı**. Bu mağazalarda zaten 20 haftadan fazla satışa yetecek stok vardı (medyan 22 hafta).
+- Ajanın planlamacıya kıyasla önerdiği miktar (test): ajan 179 puanlanan vakanın 69'unda daha iyi, 85'inde eşit, 25'inde daha kötü sonuç verdi.
 
-The sales and stock response is real; the changes are not real planner decisions. Real-world rates need company data.
+Satış ve stok tepkisi gerçektir; değişiklikler gerçek planlamacı kararları değildir. Gerçek dünyadaki oranları ölçmek için şirket verileri gerekir.
 
-## Status
+## Durum
 
-Working prototype. Looking to test it on real planning data (a forecast table and a parameter change log, anonymized).
+Çalışan bir prototip. Gerçek planlama verileriyle (bir tahmin tablosu ve anonimleştirilmiş parametre değişiklik günlüğü) test etmek için iş ortakları aranıyor.
 
-## Contact
+## İletişim
 
 Samet – www.linkedin.com/in/sametbakar
