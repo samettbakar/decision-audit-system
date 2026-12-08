@@ -1,12 +1,12 @@
-# SENSE – Parameter-Change Agent
+# Decision Audit System
 
-A planning agent that tells you whether each parameter change in your supply plan actually paid off. It's part of SENSE, my personal multi-agent system for planning work.
+A decision audit system that tells you whether each parameter change in your supply plan actually paid off.
 
 ## The problem
 
 Forecast Value Added (FVA) checks whether planner edits to the forecast improve accuracy. But a lot of planner judgement never touches the forecast. It goes into parameters: buffer / days of cover, safety stock, lead time. Those changes move real stock and real money, and standard FVA doesn't see them.
 
-## What the agent does
+## What the system does
 
 - Finds parameter changes that add demand the forecast doesn't show.
 - Gives each change a verdict on its real outcome: **paid off** or **did not pay off**, in units and in dollars.
@@ -34,7 +34,7 @@ Real: sales, stock, unit cost and price. **Simulated:** planner and parameter ch
 - 184 parameter increases measured: none sold an extra unit within 2 weeks.
 - 112 never reached the shelf (no shipment that week).
 - The 72 that reached the shelf added 160 units that didn't sell: **$7,275 tied up at cost**. Those stores already held more than 20 weeks of sales (median 22).
-- Agent vs. planner quantity (test): agent better in 69 of 179 scored cases, equal in 85, worse in 25.
+- System vs. planner quantity (test): system better in 69 of 179 scored cases, equal in 85, worse in 25.
 
 The sales and stock response is real; the changes are not real planner decisions. Real-world rates need company data.
 
