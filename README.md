@@ -34,7 +34,6 @@ Real: sales, stock, unit cost and price. **Simulated:** planner and parameter ch
 - 184 parameter increases measured: none sold an extra unit within 2 weeks.
 - 112 never reached the shelf (no shipment that week).
 - The 72 that reached the shelf added 160 units that didn't sell: **$7,275 tied up at cost**. Those stores already held more than 20 weeks of sales (median 22).
-- System vs. planner quantity (test): system better in 69 of 179 scored cases, equal in 85, worse in 25.
 
 The sales and stock response is real; the changes are not real planner decisions. Real-world rates need company data.
 
