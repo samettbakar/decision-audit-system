@@ -7,6 +7,8 @@ Bağımsız proje, çalışan prototip · Kasım–Aralık 2026 · [English](REA
   <img src="assets/decision-audit-light.svg" alt="Planlamacının stok artışı iki kez denetlenir. Gerekçe doğru mu? 56 sentetik test vakasının 55'inde doğru karar. Sattı mı? 184 simüle artış 7.275 dolar bağladı. Son kararı insan verir." width="100%">
 </picture>
 
+**[Canlı demo](https://samettbakar.github.io/decision-audit-system/?lang=tr)**
+
 ## Çıkış noktası
 
 Planlamacı, planlama sisteminin talep tahminini artırır ya da azaltır. Deneyimime göre sistem burada fren gibi çalışır: tahmin 100 iken planlamacı 120 girerse 110'a, 80 girerse 90'a çeker. Değişikliği kaydeder ama planlamacının bunu neden yaptığını ve yazdığı gerekçenin doğru olup olmadığını bilmez.

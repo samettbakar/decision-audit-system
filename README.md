@@ -7,6 +7,8 @@ Independent project, working prototype · November–December 2026 · [Türkçe]
   <img src="assets/decision-audit-light.svg" alt="A planner's stock increase is checked twice. Is the reason true? 55 of 56 synthetic test cases judged correctly. Did it sell? 184 simulated increases tied up $7,275. A human makes the final call." width="100%">
 </picture>
 
+**[Live demo](https://samettbakar.github.io/decision-audit-system/)**
+
 ## Where it started
 
 A planner raises or lowers the planning system's demand forecast. In my experience, the system acts like a brake here: with a forecast of 100, it pulls the planner's 120 back to 110, and an 80 up to 90. It records the change, but it doesn't know why the planner made it or whether the written reason is true.
