@@ -2,12 +2,12 @@
 
 Bağımsız proje, çalışan prototip · Kasım–Aralık 2026 · [English](README.md)
 
+**[Canlı demo](https://samettbakar.github.io/decision-audit-system/?lang=tr)**
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/decision-audit-dark.svg">
   <img src="assets/decision-audit-light.svg" alt="Planlamacının stok artışı iki kez denetlenir. Gerekçe doğru mu? 56 sentetik test vakasının 55'inde doğru karar. Sattı mı? 184 simüle artış 7.275 dolar bağladı. Son kararı insan verir." width="100%">
 </picture>
-
-**[Canlı demo](https://samettbakar.github.io/decision-audit-system/?lang=tr)**
 
 ## Çıkış noktası
 

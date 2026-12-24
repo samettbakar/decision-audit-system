@@ -2,12 +2,12 @@
 
 Independent project, working prototype · November–December 2026 · [Türkçe](README.tr.md)
 
+**[Live demo](https://samettbakar.github.io/decision-audit-system/)**
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/decision-audit-dark.svg">
   <img src="assets/decision-audit-light.svg" alt="A planner's stock increase is checked twice. Is the reason true? 55 of 56 synthetic test cases judged correctly. Did it sell? 184 simulated increases tied up $7,275. A human makes the final call." width="100%">
 </picture>
-
-**[Live demo](https://samettbakar.github.io/decision-audit-system/)**
 
 ## Where it started
 
