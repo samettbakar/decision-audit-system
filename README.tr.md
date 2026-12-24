@@ -28,6 +28,17 @@ Perakendede 10 yılı aşkın deneyimim var; bu değişiklikleri ben de yapıyor
 
 40 ayakkabı ve giyim mağazasının 36 haftalık açık verisini kullandım. Satış, stok, maliyet ve fiyat gerçek; 184 stok artışını test için ekledim, sevkiyatı stok hareketinden türettim. Bu testte yalnız artışları ölçtüm. Hiçbiri iki hafta içinde ek satış getirmedi. 112'si mağazaya ulaşmadı. Ulaşan 72'si satılmayan 160 adet ekledi ve alış maliyetiyle 7.275 dolar bağladı. Bu mağazalarda tipik olarak zaten yaklaşık 22 haftalık stok vardı.
 
+## LLMOps ve güvenlik
+
+AI aracı çalışıyor: 56 test vakasını denetledi, 55'inde doğru karar verdi. [Canlı demo](https://samettbakar.github.io/decision-audit-system/?lang=tr) bu çalışmaların kayıtlı sonuçlarını gösterir.
+
+- **Sürüm kapısı:** Her yayından önce GitHub Actions sayıları yeniden sayar, yazma denemelerini sınar ve anahtar arar. Bir kontrol kalırsa yayın durur.
+- **Canlı kontrol:** Her yayından sonra sayılar canlı sayfada yeniden sayılır.
+- **İzlenebilirlik:** Her sürümün numarası, veri parmak izi ve test kaydı görünür.
+- **Kayıtlı model:** gemini-3.8-flash, sıcaklık 0, vaka başına yaklaşık 431 token. Model değişirse 56 vaka yeniden çalıştırılır.
+- **Güvenlik:** OWASP LLM Top 10'a göre kendi değerlendirmem demo sayfasında.
+- **AWS:** AWS Lambda paketini hazırlayıp test ettim, AWS'ye geçiş sürüyor.
+
 ## Rolüm
 
 Problemi, kapsamı ve başarı ölçütünü ben belirledim, son kararları ben verdim. Prototipi AI kodlama araçlarıyla kurdum: Python, SQL, RAG, MCP, Gemini API.

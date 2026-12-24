@@ -28,6 +28,17 @@ I asked three AI models "Is the reason for this increase sound?" on 56 cases wri
 
 I used 36 weeks of public data from 40 footwear and apparel stores. Sales, stock, cost and price are real; I added 184 stock increases for the test and derived shipments from stock movements. I measured only increases in this test. None brought extra sales within two weeks. 112 never reached a store. The 72 that did added 160 units that didn't sell and tied up $7,275 at purchase cost. These stores typically already held about 22 weeks of stock.
 
+## LLMOps & security
+
+The AI agent is working: it audited 56 test cases and judged 55 correctly. The [live demo](https://samettbakar.github.io/decision-audit-system/) shows the recorded results of those runs.
+
+- **Release gate:** Before every release, GitHub Actions recounts the figures, tests read-only access and scans for keys. If a check fails, nothing is published.
+- **Live check:** After every release, the figures are recounted on the live page.
+- **Traceability:** Each release shows its version, data fingerprint and test log.
+- **Model on record:** gemini-3.8-flash, temperature 0, about 431 tokens per case. A model change means running the 56 cases again.
+- **Security:** My own assessment against the OWASP Top 10 for LLM applications is on the demo page.
+- **AWS:** I built and tested the AWS Lambda package; AWS deployment is in progress.
+
 ## My role
 
 I defined the problem, the scope and the success criteria, and I made the final decisions. I built the prototype with AI coding tools: Python, SQL, RAG, MCP, Gemini API.
