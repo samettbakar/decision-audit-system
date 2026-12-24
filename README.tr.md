@@ -1,0 +1,39 @@
+# Decision Audit System: Stok kararı para kazandırdı mı?
+
+Bağımsız proje, çalışan prototip · Kasım–Aralık 2026 · [English](README.md)
+
+## Çıkış noktası
+
+Planlamacı, planlama sisteminin talep tahminini artırır ya da azaltır. Deneyimime göre sistem burada fren gibi çalışır: tahmin 100 iken planlamacı 120 girerse 110'a, 80 girerse 90'a çeker. Değişikliği kaydeder ama planlamacının bunu neden yaptığını ve yazdığı gerekçenin doğru olup olmadığını bilmez.
+
+Planlamacı, sistemin kestiği artışı emniyet stoğu veya stok günü gibi başka bir ayara da yazabilir; tahmin raporu bunu göstermez. Gerekçe alanı ise çoğu zaman boş kalır ya da asıl nedeni anlatmaz.
+
+Geriye iki soru kalır: Planlamacının yazdığı gerekçe doğru muydu? Planlamacı, AI kullanan planlama sisteminin talep tahminini değiştirdiğinde bu değişiklik satış getirdi mi?
+
+Perakendede 10 yılı aşkın deneyimim var; bu değişiklikleri ben de yapıyordum. Bizde de gerekçe alanı her hafta aynı cümleyle ya da "üst yönetim kararı" gibi itiraz edilemeyen bir kalıpla doldurulurdu. Başka planlamacılarla da görüştüm ve cevaplarını aldım; gerekçe alanı için onlar da aynı tabloyu anlattı. Sistemi bu iki soruyu cevaplamak için kurdum.
+
+## Nasıl çalışıyor
+
+1. **Karşılaştırır:** Sistemin tahminini, planlamacının girdiği rakamı, son tahmini ve gerçek satışı yan yana koyar. Artırmanın ya da azaltmanın tahmini iyileştirip iyileştirmediğini gösterir.
+2. **Bulur:** Tahminde görünmeyen, başka ayarlara yazılmış artışları çıkarır.
+3. **Gerekçeyi denetler:** Artış için yazılan gerekçeyi Türkçe ve İngilizce toplantı notlarında ve e-postalarda arar (hibrit RAG). AI kanıtı okur, hükmü sabit kurallar verir: gerekçe destekleniyor, çelişiyor, kanıtsız ya da kalıp cümle.
+4. **Sonucu hesaplar:** Artışı iki hafta izler; satılan ve elde kalan adedi, kâr/zararı dolar olarak gösterir. Kendi önerdiği miktarı planlamacınınkiyle yan yana koyar.
+5. **Onaya sunar:** Artışın korunmasını ya da geri alınmasını önerir, son kararı insan verir. Tahmin verisi eksikse öneri üretmez. Her karar, sistem içinden değiştirilemeyen bir kayda geçer.
+
+## Gerekçe doğru muydu? AI testi
+
+Üç AI modeline, test için yazılmış 56 vakada "Bu artışın gerekçesi sağlam mı?" diye sordum; doğru cevaplar testten önce sabitlenmişti. Seçtiğim model ilk koşuda 55'inde doğru karar verdi, AI'sız sabit kurallar 26'da kaldı. Üç model de aynı vakada yanıldı: not artışı destekliyordu ama artış, notun desteklediğinden çok daha büyüktü. Bunun için bir büyüklük kuralı ekledim; 16 yeni vakada doğru karar sayısı 11'den 14'e çıktı.
+
+## Satış getirdi mi? Maliyet testi
+
+40 ayakkabı ve giyim mağazasının 36 haftalık açık verisini kullandım. Satış, stok, maliyet ve fiyat gerçek; 184 stok artışını test için ekledim, sevkiyatı stok hareketinden türettim. Bu testte yalnız artışları ölçtüm. Hiçbiri iki hafta içinde ek satış getirmedi. 112'si mağazaya ulaşmadı. Ulaşan 72'si satılmayan 160 adet ekledi ve alış maliyetiyle 7.275 dolar bağladı. Bu mağazalarda tipik olarak zaten yaklaşık 22 haftalık stok vardı.
+
+## Rolüm
+
+Problemi, kapsamı ve başarı ölçütünü ben belirledim, son kararları ben verdim. Prototipi AI kodlama araçlarıyla kurdum: Python, SQL, RAG, MCP, Gemini API.
+
+*Veri: Jimmy Smith, "Retail Transactions and Stocks Data", Mendeley Data, CC BY 4.0 ([doi.org/10.17632/27x8mjm8k4.1](https://doi.org/10.17632/27x8mjm8k4.1)).*
+
+## İletişim
+
+Samet – [www.linkedin.com/in/sametbakar](https://www.linkedin.com/in/sametbakar)

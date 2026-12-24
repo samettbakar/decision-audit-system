@@ -1,46 +1,39 @@
-# Decision Audit System
+# Decision Audit System: Did the stock decision pay off?
 
-A decision audit system that tells you whether each parameter change in your supply plan actually paid off.
+Independent project, working prototype · November–December 2026 · [Türkçe](README.tr.md)
 
-## The problem
+## Where it started
 
-Forecast Value Added (FVA) checks whether planner edits to the forecast improve accuracy. But a lot of planner judgement never touches the forecast. It goes into parameters: buffer / days of cover, safety stock, lead time. Those changes move real stock and real money, and standard FVA doesn't see them.
+A planner raises or lowers the planning system's demand forecast. In my experience, the system acts like a brake here: with a forecast of 100, it pulls the planner's 120 back to 110, and an 80 up to 90. It records the change, but it doesn't know why the planner made it or whether the written reason is true.
 
-## What the system does
+The planner can also write the increase the system cut into another setting, such as safety stock or days of cover, and the forecast report doesn't show it. The reason field is often left empty, or doesn't say what the real reason was.
 
-- Finds parameter changes that add demand the forecast doesn't show.
-- Gives each change a verdict on its real outcome: **paid off** or **did not pay off**, in units and in dollars.
-- Puts its own recommended quantity next to the planner's and shows the profit / loss of both.
-- Measures forecast value added at product × store level.
-- Works with whatever data a company has. If a table is missing, it skips that analysis and says so instead of failing.
+That leaves two questions. Was the reason the planner wrote correct? When a planner changed the demand forecast of an AI-based planning system, did that change bring sales?
 
-## Why it matters
+I have 10+ years of experience in retail, and I used to make these changes myself. Where I worked, too, the reason field was filled in with the same sentence every week, or with a line nobody could challenge, like "senior management decision". I also talked to other planners and got their answers; they described the same picture for the reason field. I built this system to answer these two questions.
 
-- Shows the stock and the money tied up by parameter changes that didn't sell.
-- Gives planners a defensible number rather than just an alarm.
-- Covers the gap between forecast-side analysis and supply-side decisions.
+## How it works
 
-## Where it can be used
+1. **Compares:** Puts the system's forecast, the planner's number, the final forecast and actual sales side by side. Shows whether raising or lowering the forecast made it better.
+2. **Finds:** Picks out increases that were written into other settings and don't show in the forecast.
+3. **Checks the reason:** Searches Turkish and English meeting notes and emails for the reason written for the increase (hybrid RAG). AI reads the evidence, fixed rules set the verdict: the reason is supported, contradicted, without evidence, or a generic phrase.
+4. **Calculates the result:** Follows the increase for two weeks and shows the units sold, the units left over and the profit or loss in dollars. Puts its own recommended quantity next to the planner's.
+5. **Asks for approval:** Recommends keeping or reverting the increase; a person makes the final decision. If forecast data is missing, it makes no recommendation. Every decision goes into a log that can't be changed from inside the system.
 
-- Retail and apparel / footwear replenishment and allocation teams.
-- S&OP / IBP reviews: which overrides and parameter changes are worth keeping.
-- Next to planning platforms (o9, Kinaxis, SAP IBP, Blue Yonder) as a diagnostic layer, without changing the platform.
+## Was the reason right? The AI test
 
-## First results – open data
+I asked three AI models "Is the reason for this increase sound?" on 56 cases written for the test, with the correct answers fixed beforehand. The model I chose was right in 55 on the first run; fixed rules without AI were right in 26. All three models got the same case wrong: the note supported the increase, but the increase was far bigger than the note supported. I added a size rule for this, and on 16 new cases the number of correct verdicts rose from 11 to 14.
 
-Data: Mendeley "Retail Transactions and Stocks Data" (CC BY 4.0), footwear and apparel, 40 stores, 36 weeks, tested at subcategory × store level (765 series).
-Real: sales, stock, unit cost and price. **Simulated:** planner and parameter changes (public data has none). **Derived:** shipments, from stock movement. Each change is measured over 2 weeks after the product reaches the store. Amounts are in USD.
+## Did it bring sales? The cost test
 
-- 184 parameter increases measured: none sold an extra unit within 2 weeks.
-- 112 never reached the shelf (no shipment that week).
-- The 72 that reached the shelf added 160 units that didn't sell: **$7,275 tied up at cost**. Those stores already held more than 20 weeks of sales (median 22).
+I used 36 weeks of public data from 40 footwear and apparel stores. Sales, stock, cost and price are real; I added 184 stock increases for the test and derived shipments from stock movements. I measured only increases in this test. None brought extra sales within two weeks. 112 never reached a store. The 72 that did added 160 units that didn't sell and tied up $7,275 at purchase cost. These stores typically already held about 22 weeks of stock.
 
-The sales and stock response is real; the changes are not real planner decisions. Real-world rates need company data.
+## My role
 
-## Status
+I defined the problem, the scope and the success criteria, and I made the final decisions. I built the prototype with AI coding tools: Python, SQL, RAG, MCP, Gemini API.
 
-Working prototype. Looking to test it on real planning data (a forecast table and a parameter change log, anonymized).
+*Data: Jimmy Smith, "Retail Transactions and Stocks Data", Mendeley Data, CC BY 4.0 ([doi.org/10.17632/27x8mjm8k4.1](https://doi.org/10.17632/27x8mjm8k4.1)).*
 
 ## Contact
 
-Samet – www.linkedin.com/in/sametbakar
+Samet – [www.linkedin.com/in/sametbakar](https://www.linkedin.com/in/sametbakar)
