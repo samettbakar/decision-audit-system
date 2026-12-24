@@ -1,0 +1,73 @@
+# Release gate for the Decision Audit System demo.
+# Nothing is published unless every check passes: the figures are recounted from the records,
+# write attempts are rejected, and the files are scanned for keys. The live page is checked again after release.
+name: Release demo
+
+on:
+  push:
+    branches: [main]
+    paths: ["demo/**", ".github/workflows/release-demo.yml"]
+  pull_request:
+    paths: ["demo/**", ".github/workflows/release-demo.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-demo-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    name: Release gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Recount figures, test read-only access, scan for keys
+        run: python3 demo/test_demo.py
+      - name: Run the same gate inside the Docker build
+        run: docker build --build-arg SURUM="${GITHUB_SHA::7}" -t decision-audit-demo demo
+      - name: Build and test the page
+        env:
+          DEMO_KAYIT: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: DEMO_SURUM="${GITHUB_SHA::7}" python3 demo/sayfa_uret.py _site
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: github.event_name != 'pull_request'
+        with:
+          path: _site
+
+  publish:
+    name: Publish to GitHub Pages
+    needs: gate
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    outputs:
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  verify:
+    name: Check the live page
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Recount figures and test read-only access on the live page
+        env:
+          LIVE_URL: ${{ needs.publish.outputs.url }}
+        run: DEMO_SURUM="${GITHUB_SHA::7}" python3 demo/sayfa_uret.py --canli "$LIVE_URL"

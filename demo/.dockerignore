@@ -1,0 +1,10 @@
+# Yalnız buradaki dosyalar pakete girebilir; .env, .git ve geri kalan her şey dışarıda.
+*
+!app.py
+!index.html
+!demo.json
+!onizleme.png
+!font/archivo-latin.woff2
+!font/archivo-latin-ext.woff2
+!font/OFL.txt
+!test_demo.py

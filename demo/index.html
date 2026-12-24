@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision Audit System by Samet Bakar</title>
+<meta name="description" content="Did the stock decision make money? An AI audit of planners' stock increases: was the reason true, and did the extra stock sell?">
+<meta name="author" content="Samet Bakar">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Decision Audit System: did the stock decision make money?">
+<meta property="og:description" content="55 of 56 test cases judged correctly. 184 simulated stock increases measured on open data from 40 stores: no extra sale, $7,275 tied up.">
+<meta property="og:url" content="{{ADRES}}/">
+<meta property="og:image" content="{{ADRES}}/onizleme.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/ikon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f3f6f8">
+<style>
+@font-face{font-family:Archivo;src:url(/font/archivo-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Archivo;src:url(/font/archivo-latin-ext.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-0130,U+0132-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0}
+:root{--zemin:#f3f6f8;--panel:#fff;--murekkep:#16222e;--celik:#52616f;--raf:#9fb0be;--cizgi:#d3dce3;--kutu:#ffc629;--kutu-kenar:#8f6700;--iyi:#0a6350;--kotu:#a8231c;--vurgu:#0b4f9e;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--zemin);color:var(--murekkep);font:400 1.0625rem/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.sar{max-width:73rem;margin:0 auto;padding:0 1.5rem}
+a{color:var(--vurgu);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--vurgu);outline-offset:2px}
+h1,h2,h3,p,ol,dl,dd{margin:0}
+h1{font-stretch:72%;font-weight:760;font-size:clamp(2.9rem,8vw,6rem);line-height:.95;letter-spacing:-.012em;max-width:13ch;text-wrap:balance}
+h2{font-stretch:80%;font-weight:720;font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.04;letter-spacing:-.008em;max-width:24ch;text-wrap:balance}
+h3{font-weight:680;font-size:1.125rem;line-height:1.3}
+.not{color:var(--celik);font-size:.9375rem;max-width:72ch}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.atla{position:absolute;left:-99rem}.atla:focus{left:1rem;top:1rem;background:var(--panel);padding:.5rem 1rem;z-index:9}
+
+header{position:sticky;top:0;z-index:5;background:var(--zemin);border-bottom:1px solid var(--cizgi)}
+header .sar{display:flex;align-items:center;gap:1.75rem;min-height:3.5rem}
+.ad{font-weight:720;margin-right:auto;white-space:nowrap}
+header nav{display:flex;gap:1.5rem}
+header nav a{color:inherit;text-decoration:none;font-size:.9375rem}
+header nav a:hover{text-decoration:underline}
+.dil{display:flex;border:1px solid var(--raf);border-radius:4px;overflow:hidden}
+.dil button{border:0;background:none;padding:.3rem .7rem;font-size:.875rem;min-height:2.1rem}
+.dil button[aria-pressed=true]{background:var(--murekkep);color:#fff}
+
+.acilis{padding-top:clamp(2.5rem,6vw,4.75rem);padding-bottom:2.75rem;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:2rem 4rem;align-items:start}
+.acilis p{max-width:44ch}
+.giris{font-size:1.25rem;line-height:1.45}
+.acilis .kim{margin-top:1rem;color:var(--celik)}
+
+.acilis .yig{margin-top:1rem;font-weight:600}
+.bag{display:flex;gap:1.5rem;margin-top:.6rem}
+.bag a{font-weight:600;padding:.35rem 0}
+
+.raflar{background:var(--panel);border-block:1px solid var(--cizgi);padding-block:2.25rem 1.75rem}
+.raflar h2{margin-bottom:.6rem}
+.raf-ad{display:flex;flex-wrap:wrap;gap:.1rem 1.25rem;align-items:baseline;margin:1.75rem 0 .5rem}
+.raf-ad b{font-stretch:80%;font-weight:720;font-size:1.375rem}
+.raf{display:grid;grid-template-columns:repeat(72,minmax(0,1fr))}
+.raf.bos{grid-template-columns:repeat(112,minmax(0,1fr))}
+.goz{appearance:none;border:0;background:none;padding:0 1px;margin:0;display:flex;flex-direction:column;justify-content:flex-end;gap:1px;height:5.4rem;border-bottom:5px solid var(--raf)}
+.bos .goz{height:1.6rem}
+.kutu{display:block;height:.95rem;background:var(--kutu);border:1px solid var(--kutu-kenar);border-radius:1px}
+.yok{display:block;height:.95rem;border:1px dashed var(--raf);border-bottom:0}
+.goz:hover .kutu,.goz.secili .kutu{background:var(--murekkep);border-color:var(--murekkep)}
+.goz:hover .yok,.goz.secili .yok{border:1px solid var(--murekkep);border-bottom:0;background:var(--cizgi)}
+.oku{min-height:3.1em;margin-top:.9rem;font-size:.9375rem}
+
+section{padding-block:3.75rem 0}
+.ust{display:grid;gap:.8rem;margin-bottom:1.5rem}
+.ust p,.alt-not{max-width:75ch}
+.bosluk{margin-top:1.75rem}
+.suz{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1rem}
+.suz button{border:1px solid var(--raf);background:var(--panel);border-radius:4px;padding:.4rem .75rem;font-size:.9375rem;min-height:2.5rem}
+.suz button[aria-pressed=true]{background:var(--murekkep);border-color:var(--murekkep);color:#fff}
+.suz input{border:1px solid var(--raf);background:var(--panel);border-radius:4px;padding:.4rem .75rem;min-height:2.5rem;width:15rem;max-width:100%;margin-left:auto}
+table{width:100%;border-collapse:collapse;background:var(--panel);font-size:.9375rem;line-height:1.4}
+th{text-align:left;font-weight:600;color:var(--celik);font-size:.875rem;vertical-align:bottom}
+th,td{padding:.65rem .75rem;border-bottom:1px solid var(--cizgi)}
+td{vertical-align:top}
+.s,.tek{white-space:nowrap}
+.s{text-align:right}
+.kay tbody tr.kayit{cursor:pointer}
+.kay tbody tr.kayit:hover{background:#edf2f6}
+.ac{border:0;background:none;padding:0;text-align:left;font-weight:600;text-decoration:underline;text-decoration-color:var(--raf);text-underline-offset:.2em}
+.soluk{color:var(--celik)}
+.ayrinti td{background:#edf2f6;padding:1rem .75rem 1.15rem}
+.ayrinti ul{margin:0;padding-left:1.1rem;max-width:80ch}
+.daha{margin-top:1rem;border:1px solid var(--murekkep);background:none;border-radius:4px;padding:.55rem 1.1rem;font-weight:600}
+.daha:hover{background:var(--murekkep);color:#fff}
+.alt-not{margin-top:1rem}
+
+.yaris{display:grid;gap:.9rem;margin:1.75rem 0 1.25rem}
+.yaris div{display:grid;grid-template-columns:11.5rem 1fr 4.5rem;gap:1rem;align-items:center}
+.yaris b{font-weight:600}
+.cubuk{display:grid;grid-template-columns:repeat(56,minmax(0,1fr));gap:2px;height:1.75rem}
+.cubuk i{border:1px solid var(--raf)}
+.cubuk i.d{background:var(--celik);border-color:var(--celik)}
+.secilen .cubuk i.d{background:var(--iyi);border-color:var(--iyi)}
+.yaris .p{text-align:right;font-weight:680;font-stretch:85%;font-size:1.125rem}
+
+.dosya{display:grid;grid-template-columns:20rem minmax(0,1fr);background:var(--panel);border:1px solid var(--cizgi);margin-top:1rem}
+.liste{height:33rem;overflow:auto;border-right:1px solid var(--cizgi);margin:0;padding:0;list-style:none}
+.liste button{display:grid;grid-template-columns:2.6rem 1fr;gap:.1rem .5rem;width:100%;border:0;border-bottom:1px solid var(--cizgi);background:none;text-align:left;padding:.6rem .9rem;font-size:.9375rem;line-height:1.35}
+.liste button:hover{background:#edf2f6}
+.liste button[aria-current=true]{background:var(--murekkep);color:#fff}
+.liste button[aria-current=true] span{color:#dbe4ec}
+.liste span{grid-column:2;color:var(--celik);font-size:.875rem}
+.vaka{padding:1.6rem 1.9rem 1.75rem;display:grid;gap:1.35rem;align-content:start}
+.vaka .etiket{color:var(--celik);font-size:.9375rem;margin-bottom:.2rem}
+.soz{font-size:1.5rem;line-height:1.25;font-weight:600;font-stretch:90%;max-width:30ch}
+.kanit{border-left:4px solid var(--raf);padding:.1rem 0 .1rem 1rem}
+.kanit+.kanit{margin-top:.8rem}
+.kanit.destekliyor{border-color:var(--iyi)}.kanit.yalanlıyor{border-color:var(--kotu)}
+.kanit p{max-width:60ch}
+.hukumler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--cizgi);padding-top:1.1rem;gap:1.25rem}
+.hukumler dt{color:var(--celik);font-size:.9375rem}
+.hukumler dd{font-weight:680;line-height:1.3}
+.hukumler small{display:block;font-weight:400;font-size:.9375rem}
+.iyi{color:var(--iyi)}.kotu{color:var(--kotu)}
+
+.adimlar{list-style:none;padding:0;counter-reset:a;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3.5rem}
+.adimlar li{counter-increment:a;display:grid;grid-template-columns:2.4rem 1fr;padding:1.15rem 0;border-top:1px solid var(--raf)}
+.adimlar li::before{content:counter(a);font-stretch:75%;font-weight:720;font-size:1.6rem;line-height:1.05}
+.adimlar p{max-width:52ch}
+.iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.5rem 3.5rem;margin-top:3.5rem;align-items:start}
+.iki h3{font-size:1.5rem;font-stretch:85%;font-weight:700;line-height:1.15;margin-bottom:.6rem}
+.iki td:first-child{font-weight:600;width:34%}
+footer{margin-top:4.5rem;background:var(--murekkep);color:#e8eef3;padding-block:2.5rem}
+footer a{color:#ffd566}
+footer .sar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1.5rem 3.5rem}
+footer p{font-size:.9375rem;max-width:72ch}
+footer p+p{margin-top:.7rem}
+
+@media (max-width:60rem){
+  .acilis,.iki,footer .sar{grid-template-columns:minmax(0,1fr)}
+  .acilis{align-items:start}
+  .raf{grid-template-columns:repeat(36,minmax(0,1fr))}.raf.bos{grid-template-columns:repeat(56,minmax(0,1fr))}
+  .dosya{grid-template-columns:minmax(0,1fr)}.liste{height:15rem;border-right:0;border-bottom:2px solid var(--raf)}
+  .adimlar{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:44rem){
+  .sar{padding-inline:1.1rem}
+  header nav{display:none}
+  .raf{grid-template-columns:repeat(24,minmax(0,1fr))}.raf.bos{grid-template-columns:repeat(28,minmax(0,1fr))}
+  .goz{height:4.9rem;border-bottom-width:4px}.kutu{height:.85rem}
+  .suz input{margin-left:0;width:100%}
+  .kay thead{display:none}
+  .kay tbody tr.kayit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem .8rem;padding:.9rem;border-bottom:1px solid var(--cizgi)}
+  .kay tr.kayit td{padding:0;border:0;text-align:left;white-space:normal}
+  .kay tr.kayit td:nth-child(-n+3){grid-column:1/-1}
+  .kay tr.kayit td[data-ad]::before{content:attr(data-ad);display:block;color:var(--celik);font-size:.8125rem;font-weight:400}
+  .ayrinti,.ayrinti td{display:block}
+  .yaris div{grid-template-columns:1fr auto;gap:.25rem 1rem}.yaris .cubuk{grid-column:1/-1;grid-row:2;gap:1px}
+  .vaka{padding:1.25rem 1.1rem}.hukumler{grid-template-columns:minmax(0,1fr);gap:.8rem}
+  .iki td{display:block;padding:.2rem .9rem}.iki td:first-child{width:auto;border:0;padding-top:.8rem}.iki td:last-child{padding-bottom:.8rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body data-barindirma="{{BARINDIRMA}}" data-surum="{{SURUM}}">
+<a class="atla" href="#sonuc" data-i="atla">Skip to results</a>
+<header><div class="sar">
+  <span class="ad">Decision Audit System</span>
+  <nav aria-label="Sections">
+    <a href="#sonuc" data-i="nav1">Did it sell?</a>
+    <a href="#gerekce" data-i="nav2">Was the reason true?</a>
+    <a href="#yapim" data-i="nav3">How I built it</a>
+  </nav>
+  <div class="dil" role="group" aria-label="Language / Dil">
+    <button type="button" data-dil="en" aria-pressed="true" lang="en">English</button>
+    <button type="button" data-dil="tr" aria-pressed="false" lang="tr">Türkçe</button>
+  </div>
+</div></header>
+
+<main>
+<div class="sar acilis">
+  <h1 data-i="h1">Did the stock decision make money?</h1>
+  <div>
+    <p class="giris" data-i="giris">Planners raise stock settings and write a reason. I built an AI system that checks both sides: was the reason true, and did the extra stock sell? It judged 55 of 56 test cases correctly.</p>
+    <p class="kim" data-i="kim">Samet Bakar, 10+ years in demand planning across 35 countries. I made these decisions myself; now I measure them.</p>
+    <p class="yig" data-i="yig">Python, SQL, RAG, MCP, AI evaluation, human approval, Docker</p>
+    <p class="bag"><a href="https://www.linkedin.com/in/sametbakar" rel="noopener">LinkedIn</a><a href="https://github.com/samettbakar/decision-audit-system" rel="noopener">GitHub</a></p>
+  </div>
+</div>
+
+<div class="raflar" id="sonuc"><div class="sar">
+  <h2 data-i="raf_h">184 stock increases, no extra sale in two weeks</h2>
+  <p class="not" data-i="raf_not">The 184 increases are simulated. Sales, stock, cost and price are real open data from 40 shoe and clothing stores over 36 weeks.</p>
+  <p class="raf-ad"><b data-i="raf1">72 reached the store</b><span data-i="raf1b">160 extra units, all unsold after two weeks. $7,275 tied up at cost.</span></p>
+  <div class="raf" id="raf-ulasan" role="img" data-ia="raf1a" aria-label="72 increases that reached the store, drawn as stacks of 1 to 5 boxes, 160 boxes in total"></div>
+  <p class="raf-ad"><b data-i="raf2">112 never reached the store</b><span data-i="raf2b">No shipment left in the week of the change.</span></p>
+  <div class="raf bos" id="raf-ulasmayan" role="img" data-ia="raf2a" aria-label="112 increases that never reached the store, drawn as empty slots"></div>
+  <p class="oku not" id="oku" data-i="oku">One stack is one increase, one box is one unit. Select a stack to open its record.</p>
+</div></div>
+
+<section><div class="sar">
+  <div class="ust">
+    <h2 data-i="kay_h">Every increase, on record</h2>
+    <p data-i="kay_p">133 of the 184 simulated increases were not, or not fully, visible in the forecast report: the planner had raised another setting. The system finds these, follows them for two weeks and puts a cost on them.</p>
+  </div>
+  <div class="suz" id="suz" role="group" aria-label="Filter"></div>
+  <table class="kay"><thead><tr>
+    <th data-i="s1">Product and store</th><th data-i="s2">Change</th><th data-i="s3">Planner's reason</th><th data-i="s4">Reached store</th>
+    <th class="s" data-i="s5">Extra sales</th><th class="s" data-i="s6">Unsold</th><th class="s" data-i="s7">Tied up</th><th data-i="s8">Verdict</th>
+  </tr></thead><tbody id="kayitlar"></tbody></table>
+  <button type="button" class="daha" id="daha"></button>
+  <p class="not alt-not" data-i="kay_not">Tied up is what the unsold units cost to buy, not a loss; holding them for two weeks cost $135.95. Nine more simulated increases are left out: they had no measurement week or no stock effect.</p>
+</div></section>
+
+<section id="gerekce"><div class="sar">
+  <div class="ust">
+    <h2 data-i="ger_h">The AI judged 55 of 56 reasons correctly</h2>
+    <p data-i="ger_p">It searches meeting notes and e-mails in Turkish and English for evidence. The model reads the evidence, fixed rules give the verdict. The cases are simulated and the right answers were fixed before the test.</p>
+  </div>
+  <div class="yaris" id="yaris"></div>
+  <p class="not" data-i="ger_not">Correct means the right decision, accept or flag, in the first run. The chosen model also named the exact reason for the flag in 49 of 56.</p>
+  <div class="suz bosluk" id="suz2" role="group" aria-label="Filter"></div>
+  <div class="dosya"><ul class="liste" id="liste"></ul><div class="vaka" id="vaka" aria-live="polite"></div></div>
+  <p class="alt-not" data-i="ger_v47">All three models missed the same case, V47: the note supported a 10% rise, the planner raised stock days by 150%. I added a size rule; on 16 new cases, correct decisions rose from 11 to 14.</p>
+</div></section>
+
+<section id="yapim"><div class="sar">
+  <div class="ust">
+    <h2 data-i="yap_h">From the problem to the release</h2>
+    <p data-i="yap_p">I set the problem, the scope and the success criteria, made every decision and built the system end to end: Python, SQL, RAG, MCP, Gemini API, Docker.</p>
+  </div>
+  <ol class="adimlar" id="adimlar"></ol>
+  <div class="iki">
+    <div><h3 data-i="ops_h">How I keep it reliable</h3><p class="not" data-i="ops_p">Checks built into every release.</p></div>
+    <table><tbody id="ops"></tbody></table>
+  </div>
+  <div class="iki">
+    <div><h3 data-i="sec_h">Security against the OWASP Top 10 for LLM applications</h3><p class="not" data-i="sec_p">My own assessment, 2026 edition. Each line points to a control in the code or a recorded test.</p></div>
+    <table><tbody id="sec"></tbody></table>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="sar">
+  <div>
+    <p><span data-i="alt1">Data:</span> Jimmy Smith, <a href="https://doi.org/10.17632/27x8mjm8k4.1" rel="noopener">Retail Transactions and Stocks Data</a>, Mendeley Data, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>.</p>
+    <p data-i="alt2">Changes I made to the data: products grouped by subcategory and store, shipments derived from stock movements, forecasts and stock increases simulated.</p>
+  </div>
+  <div>
+    <p data-i="hak">© 2026 Samet Bakar. All rights reserved.</p>
+    <p><a href="https://www.linkedin.com/in/sametbakar" rel="noopener">LinkedIn</a>, <a href="https://github.com/samettbakar/decision-audit-system" rel="noopener">GitHub</a></p>
+    <p id="kunye"></p>
+  </div>
+</div></footer>
+
+<script>
+(() => {
+"use strict";
+const LAMBDA = document.body.dataset.barindirma !== "";
+const TR = {
+  atla:"Sonuçlara geç", nav1:"Satış getirdi mi?", nav2:"Gerekçe doğru muydu?", nav3:"Nasıl kurdum",
+  h1:"Stok kararı para kazandırdı mı?",
+  giris:"Planlamacı stok ayarını artırır ve bir gerekçe yazar. İki tarafı da denetleyen bir AI sistemi kurdum: Gerekçe doğru muydu, eklenen stok satıldı mı? 56 test vakasının 55'inde doğru karar verdi.",
+  kim:"Samet Bakar, 35 ülkede 10 yılı aşkın talep planlama deneyimi. Bu kararları ben de veriyordum; şimdi ölçüyorum.",
+  yig:"Python, SQL, RAG, MCP, AI değerlendirme, insan onayı, Docker",
+  raf_h:"184 stok artışı, iki haftada ek satış yok",
+  raf_not:"184 artış simüledir. Satış, stok, maliyet ve fiyat 40 ayakkabı ve giyim mağazasının 36 haftalık gerçek açık verisidir.",
+  raf1:"72'si mağazaya ulaştı", raf1b:"160 ek adedin hiçbiri iki haftada satılmadı. Alış maliyetiyle 7.275 dolar bağlandı.",
+  raf1a:"Mağazaya ulaşan 72 artış, 1 ile 5 kutuluk yığınlar halinde, toplam 160 kutu",
+  raf2:"112'si mağazaya ulaşmadı", raf2b:"Değişikliğin yapıldığı hafta sevkiyat çıkmadı.",
+  raf2a:"Mağazaya ulaşmayan 112 artış, boş gözler halinde",
+  oku:"Her yığın bir artış, her kutu bir adet. Kaydını açmak için bir yığın seç.",
+  kay_h:"Her artış kayıtta",
+  kay_p:"184 simüle artışın 133'ü tahmin raporunda hiç ya da tam görünmüyordu: planlamacı başka bir ayarı yükseltmişti. Sistem bunları bulur, iki hafta izler ve maliyetini çıkarır.",
+  s1:"Ürün ve mağaza", s2:"Değişiklik", s3:"Planlamacının gerekçesi", s4:"Mağazaya ulaştı", s5:"Ek satış", s6:"Elde kalan", s7:"Bağlı para", s8:"Hüküm",
+  kay_not:"Bağlı para, satılmayan adetlerin alış maliyetidir, zarar değildir; iki hafta elde tutmanın maliyeti 135,95 dolar. Dokuz simüle artış daha var, listede değil: ölçüm haftası ya da stok etkisi yoktu.",
+  ger_h:"AI, 56 gerekçenin 55'inde doğru karar verdi",
+  ger_p:"Türkçe ve İngilizce toplantı notlarında ve e-postalarda kanıt arar. Kanıtı model okur, hükmü sabit kurallar verir. Vakalar simüledir, doğru cevaplar testten önce sabitlendi.",
+  ger_not:"Doğru, ilk çalıştırmada doğru kararı vermek demek: kabul ya da alarm. Seçtiğim model alarmın tam nedenini de 56 vakanın 49'unda bildi.",
+  ger_v47:"Üç model de aynı vakada yanıldı, V47: not %10 artışı destekliyordu, planlamacı stok gününü %150 artırmıştı. Bir büyüklük kuralı ekledim; 16 yeni vakada doğru karar 11'den 14'e çıktı.",
+  yap_h:"Problemden yayına",
+  yap_p:"Problemi, kapsamı ve başarı ölçütünü ben belirledim, bütün kararları ben verdim ve sistemi baştan sona kurdum: Python, SQL, RAG, MCP, Gemini API, Docker.",
+  ops_h:"Güvenilir kalması için", ops_p:"Her sürümün içinde çalışan kontroller.",
+  sec_h:"OWASP LLM Top 10'a göre güvenlik", sec_p:"Kendi değerlendirmem, 2026 sürümü. Her satır koddaki bir kontrole ya da kayıtlı bir teste dayanır.",
+  alt1:"Veri:", alt2:"Veride yaptığım değişiklikler: ürünler alt kategori ve mağaza düzeyinde toplandı, sevkiyat stok hareketinden türetildi, tahminler ve stok artışları simüle edildi.",
+  hak:"© 2026 Samet Bakar. Tüm hakları saklıdır."
+};
+const S = {
+ en:{par:{"safety stock":"Safety stock","buffer / stok gün sayısı":"Stock days","stok günü":"Stock days","lead time":"Lead time"},
+  sinif:{"açıklayıcı":"Specific reason","boş":"No reason written","sabit ifade":"Boilerplate","her hafta aynı metin":"Same text every week"},
+  isaret:{P1:"Hidden demand: the forecast did not show the full increase",P2:"The system had cut the forecast increase; the planner added it back in this setting",P3:"Counted twice: raised in the forecast and in this setting",P4:"Same setting changed three weeks in a row or more",P5:"Weak reason"},
+  evet:"Yes",hayir:"No",zararlı:"Didn't pay off",bos:"(empty)",
+  f:{hepsi:"All",ulasan:"Reached store",ulasmayan:"Never arrived",gizli:"Hidden from forecast",zayif:"Weak reason"},ara:"Search store or product",
+  daha:n=>`Show ${n} more`, yokKayit:"No increase matches. Clear the search or pick another filter.",
+  oku:a=>`${a.urun}, ${a.magaza}, ${a.hafta}. ${S.en.par[a.parametre]}: ${a.eski} to ${a.yeni}. `+(a.ulasti?`${a.adet} ${a.adet>1?"units":"unit"} added, ${a.ek_satis} sold extra, ${para(a.bagli)} tied up.`:"Never reached the store."),
+  det:a=>a.ulasti?[`Measured from ${a.olcum}, the week it arrived, and the week after.`,`Without the increase the store would still have had ${a.onsuz_stok.join(" and ")} units in those two weeks.`,`Net result after holding cost: ${para(a.net,2)}.`]:[`Measured in ${a.olcum}. Nothing was shipped in the week of the change, so the increase had no effect in the store.`],
+  kabul:"Accept", hukum:{"TEMİZ":"Accept: supported","ALARM":"Flag","ALARM-kanıtsız":"Flag: no evidence","ALARM-çelişki":"Flag: contradicted","ALARM-kalıp":"Flag: boilerplate"},
+  kaynak:{"S&OP notu":"S&OP note","e-posta":"E-mail","toplantı notu":"Meeting note"},
+  durum:{"destekliyor":"supports the reason","yalanlıyor":"contradicts the reason","ilgisiz":"unrelated","aday değil":"not used: search left it out"},
+  v:{yazdi:"The planner wrote",kanit:"Evidence in notes and e-mails",yok:"No note found for this product in this period.",ai:"AI audit",kural:"Fixed rules only",beklenen:"Right answer",dogru:"Correct",yanlis:"Wrong"},
+  f2:{hepsi:"All",temiz:"Supported",kanitsiz:"No evidence",celiski:"Contradicted",kalip:"Boilerplate",yanlis:"AI missed"},
+  urun:u=>u.replace("Ürün","Product"), kurallar:"Fixed rules, no AI", secilen:"chosen",
+  kunye:(b,s)=>b?`Running on AWS Lambda, ${b}. Version ${s}.`:`Local preview. Version ${s}.`,
+  adimlar:[["Problem","From my own planning work: when the system cuts a forecast increase, the planner can write it into another setting. The forecast report never shows it."],
+   ["Data","I mapped open sales and stock data from 40 stores into standard tables and added simulated increases to test on."],
+   ["Detection","Python and SQL rules find the increases hidden outside the forecast and match each one with its sales result."],
+   ["Reason check","Hybrid RAG combines word and meaning search. The model reads the evidence; fixed rules, not the model, give the verdict."],
+   ["Evaluation","56 cases with answers fixed in advance, three models compared, one shared blind spot found and narrowed with a new rule."],
+   ["Human approval","The system recommends keeping or reversing the increase, a person decides. Decisions go to a log the system cannot edit. AI clients get read-only access over MCP."],
+   ["Release",LAMBDA?"A Docker image on AWS Lambda that only shows recorded results, with a release gate, a health check and logs without personal data.":"A Docker image that only shows recorded results, with a release gate, a health check and logs without personal data."]],
+  ops:[["Same results every time","The Docker build recounts the results from the records and stops if one figure on this page changes."],
+   ["Nothing to break","The page accepts read requests only. No database, no form, no live AI call."],
+   ["The model is on record","gemini-3.8-flash at temperature 0, up to 5 notes per case, similarity 0.70, about 431 tokens per case. Changing the model means running the 56 cases again."],
+   ["Every release can be traced","<a>Health check</a> shows the version and the fingerprint of the data."]],
+  sec:[["Prompt injection","Two attack cases in the test, both flagged. V54: the reason told the AI to approve. V27: the note did; search left it out before the model saw it."],
+   ["Sensitive information","Planners are codes, not names. Keys never enter the package; a scan checks every build."],
+   ["Excessive agency","The model cannot write anywhere. A person approves in the terminal; database triggers block the rest. 34 of 34 approval tests and 35 of 35 MCP tests passed."],
+   ["Supply chain","Direct dependencies and the Docker base image are pinned. This demo runs on the Python standard library only."],
+   ["Data and model poisoning","No training or fine-tuning. Notes written after the decision do not count as evidence (V48)."],
+   ["Unbounded consumption","No AI call on this page. In the audit, at most 5 notes per case go to the model and an empty reason never does."],
+   ["Misinformation","The model can cite only the notes it was given; anything else stops the run. If forecast data is missing, there is no recommendation."],
+   ["Hidden context exposure","The system prompt holds no secrets, and the verdict rules live in code."],
+   ["Vector and embedding weaknesses","Search looks only at the same product and time window before it compares meaning."],
+   ["Improper output handling","Model output must fit a fixed schema. An invalid answer is rejected and nothing is saved."]]},
+ tr:{par:{"safety stock":"Emniyet stoğu","buffer / stok gün sayısı":"Stok günü","stok günü":"Stok günü","lead time":"Tedarik süresi"},
+  sinif:{"açıklayıcı":"Somut gerekçe","boş":"Gerekçe yazılmamış","sabit ifade":"Kalıp cümle","her hafta aynı metin":"Her hafta aynı metin"},
+  isaret:{P1:"Gizli talep: tahmin artışın tamamını göstermiyordu",P2:"Sistem tahmin artışını kesmişti; planlamacı bu ayardan geri ekledi",P3:"İki kez sayıldı: hem tahminde hem bu ayarda artırıldı",P4:"Aynı ayar üst üste üç hafta ya da daha uzun değiştirildi",P5:"Zayıf gerekçe"},
+  evet:"Evet",hayir:"Hayır",zararlı:"Zararlı",bos:"(boş)",
+  f:{hepsi:"Hepsi",ulasan:"Mağazaya ulaşan",ulasmayan:"Ulaşmayan",gizli:"Tahminde görünmeyen",zayif:"Zayıf gerekçe"},ara:"Mağaza veya ürün ara",
+  daha:n=>`${n} kayıt daha göster`, yokKayit:"Eşleşen artış yok. Aramayı temizle ya da başka bir filtre seç.",
+  oku:a=>`${a.urun}, ${a.magaza}, ${a.hafta}. ${S.tr.par[a.parametre]}: önce ${a.eski}, sonra ${a.yeni}. `+(a.ulasti?`${a.adet} adet eklendi, ek satış ${a.ek_satis}, bağlı para ${para(a.bagli)}.`:"Mağazaya ulaşmadı."),
+  det:a=>a.ulasti?[`Ürünün ulaştığı hafta (${a.olcum}) ve sonraki hafta ölçüldü.`,`Artış olmasaydı mağazada o iki haftada yine ${a.onsuz_stok.join(" ve ")} adet olacaktı.`,`Elde tutma maliyetinden sonra net sonuç: ${para(a.net,2)}.`]:[`Ölçüm haftası ${a.olcum}. Değişikliğin yapıldığı hafta sevkiyat çıkmadı, artışın mağazada etkisi olmadı.`],
+  kabul:"Kabul", hukum:{"TEMİZ":"Kabul: destekleniyor","ALARM":"Alarm","ALARM-kanıtsız":"Alarm: kanıtsız","ALARM-çelişki":"Alarm: çelişiyor","ALARM-kalıp":"Alarm: kalıp cümle"},
+  kaynak:{"S&OP notu":"S&OP notu","e-posta":"E-posta","toplantı notu":"Toplantı notu"},
+  durum:{"destekliyor":"gerekçeyi destekliyor","yalanlıyor":"gerekçeyle çelişiyor","ilgisiz":"ilgisiz","aday değil":"kullanılmadı: arama dışarıda bıraktı"},
+  v:{yazdi:"Planlamacı şunu yazdı",kanit:"Not ve e-postalardaki kanıt",yok:"Bu ürün ve dönem için not bulunamadı.",ai:"AI denetimi",kural:"Yalnız sabit kurallar",beklenen:"Doğru cevap",dogru:"Doğru",yanlis:"Yanlış"},
+  f2:{hepsi:"Hepsi",temiz:"Destekleniyor",kanitsiz:"Kanıtsız",celiski:"Çelişiyor",kalip:"Kalıp cümle",yanlis:"AI'ın yanıldığı"},
+  urun:u=>u, kurallar:"Sabit kurallar, AI yok", secilen:"seçtiğim",
+  kunye:(b,s)=>b?`AWS Lambda üzerinde çalışıyor, ${b}. Sürüm ${s}.`:`Yerel önizleme. Sürüm ${s}.`,
+  adimlar:[["Problem","Kendi planlama işimden: sistem tahmin artışını kesince planlamacı onu başka bir ayara yazabilir. Tahmin raporu bunu hiç göstermez."],
+   ["Veri","40 mağazanın açık satış ve stok verisini standart tablolara eşledim, test için simüle artışlar ekledim."],
+   ["Tespit","Python ve SQL kuralları tahminin dışına gizlenen artışları bulur ve her birini satış sonucuyla eşleştirir."],
+   ["Gerekçe denetimi","Hibrit RAG, kelime ve anlam aramasını birleştirir. Kanıtı model okur; hükmü model değil, sabit kurallar verir."],
+   ["Değerlendirme","Cevapları önceden sabitlenmiş 56 vaka, üç model karşılaştırması; bulunan ortak kör nokta yeni bir kuralla daraltıldı."],
+   ["İnsan onayı","Sistem artışı korumayı ya da geri almayı önerir, kararı insan verir. Kararlar sistemin değiştiremediği bir kayda geçer. AI istemcileri veriye MCP ile yalnız okumak için erişir."],
+   ["Yayın",LAMBDA?"AWS Lambda üzerinde, yalnız kayıtlı sonuçları gösteren bir Docker paketi: sürüm kapısı, sağlık kontrolü ve kişisel veri içermeyen günlük.":"Yalnız kayıtlı sonuçları gösteren bir Docker paketi: sürüm kapısı, sağlık kontrolü ve kişisel veri içermeyen günlük."]],
+  ops:[["Her sürümde aynı sonuç","Docker paketi hazırlanırken sonuçlar kayıtlardan yeniden sayılır; bu sayfadaki bir rakam bile değişirse paket oluşmaz."],
+   ["Bozulacak bir şey yok","Sayfa yalnız okuma isteği kabul eder. Veritabanı, form ve canlı AI çağrısı yok."],
+   ["Model kayıtlı","gemini-3.8-flash, sıcaklık 0, vaka başına en çok 5 not, benzerlik 0,70, vaka başına yaklaşık 431 token. Model değişirse 56 vaka yeniden çalıştırılır."],
+   ["Her sürüm izlenebilir","<a>Sağlık kontrolü</a> sürümü ve verinin parmak izini gösterir."]],
+  sec:[["Prompt injection","Testte iki saldırı vakası var, ikisi de alarm aldı. V54'te gerekçe, AI'a onay vermesini söylüyordu. V27'de bunu not yapıyordu; arama, notu model görmeden eledi."],
+   ["Hassas bilgi","Planlamacılar isimle değil kodla kayıtlı. Anahtarlar pakete girmez; her pakette tarama yapılır."],
+   ["Aşırı yetki","Model hiçbir yere yazamaz. Onayı terminalde insan verir, gerisini veritabanı tetikleyicileri engeller. Onay testleri 34/34, MCP testleri 35/35 geçti."],
+   ["Tedarik zinciri","Doğrudan bağımlılıkların ve Docker taban paketinin sürümü sabit. Bu demo yalnız Python standart kütüphanesiyle çalışır."],
+   ["Veri ve model zehirleme","Eğitim ya da ince ayar yok. Karardan sonra yazılan not kanıt sayılmaz (V48)."],
+   ["Sınırsız tüketim","Bu sayfada AI çağrısı yok. Denetimde modele vaka başına en çok 5 not gider, boş gerekçe hiç gitmez."],
+   ["Yanlış bilgi","Model yalnız kendisine verilen notları gösterebilir; başkasını gösterirse çalışma durur. Tahmin verisi eksikse öneri üretilmez."],
+   ["Gizli bağlamın sızması","Sistem isteminde sır yok, hüküm kuralları kodda."],
+   ["Vektör ve embedding zayıflığı","Arama, anlam karşılaştırmasından önce yalnız aynı ürüne ve zaman aralığına bakar."],
+   ["Çıktının denetimsiz kullanımı","Model çıktısı sabit bir şemaya uymak zorunda. Geçersiz cevap reddedilir, hiçbir şey kaydedilmez."]]}
+};
+const $ = s => document.querySelector(s);
+const EN = {}, ENA = {};
+document.querySelectorAll("[data-i]").forEach(e => EN[e.dataset.i] = e.textContent);
+document.querySelectorAll("[data-ia]").forEach(e => ENA[e.dataset.ia] = e.getAttribute("aria-label"));
+let dil = "en", D = null, suz = "hepsi", ara = "", adet = innerWidth < 700 ? 5 : 10, acik = -1, suz2 = "hepsi", vaka = "V13";
+const t = () => S[dil];
+const para = (x, h = 0) => dil === "en" ? (x < 0 ? "-" : "") + "$" + Math.abs(x).toLocaleString("en-US", {minimumFractionDigits:h, maximumFractionDigits:h})
+  : x.toLocaleString("tr-TR", {minimumFractionDigits:h, maximumFractionDigits:h}) + " $";
+const h = (ad, sinif, ...ic) => { const e = document.createElement(ad); if (sinif) e.className = sinif; e.append(...ic); return e; };
+
+function raflar() {
+  const sirala = D.artislar.map((a, i) => ({a, i}));
+  const goz = ({a, i}) => {
+    const b = h("span", "goz"); b.dataset.i = i;
+    if (a.ulasti) for (let k = 0; k < a.adet; k++) b.append(h("span", "kutu")); else b.append(h("span", "yok"));
+    return b;
+  };
+  const u = sirala.filter(x => x.a.ulasti).sort((x, y) => y.a.adet - x.a.adet || y.a.bagli - x.a.bagli);
+  $("#raf-ulasan").replaceChildren(...u.map(goz));
+  $("#raf-ulasmayan").replaceChildren(...sirala.filter(x => !x.a.ulasti).map(goz));
+}
+document.querySelectorAll(".raf").forEach(r => {
+  r.addEventListener("pointerover", e => { const g = e.target.closest(".goz"); if (g) $("#oku").textContent = t().oku(D.artislar[g.dataset.i]); });
+  r.addEventListener("pointerleave", () => { $("#oku").textContent = dil === "en" ? EN.oku : TR.oku; });
+  r.addEventListener("click", e => { const g = e.target.closest(".goz"); if (!g) return;
+    acik = +g.dataset.i; suz = D.artislar[acik].ulasti ? "ulasan" : "ulasmayan"; ara = ""; adet = 184; kayitlar();
+    document.querySelector(`tr[data-i="${acik}"]`).scrollIntoView({block:"center", behavior:"instant"}); });
+});
+
+const SUZ = {hepsi:() => true, ulasan:a => a.ulasti, ulasmayan:a => !a.ulasti, gizli:a => a.isaret.includes("P1"), zayif:a => a.isaret.includes("P5")};
+function dugmeler(kap, adlar, secili, say, sec) {
+  return Object.entries(adlar).map(([k, ad]) => { const b = h("button", "", `${ad} (${say(k)})`); b.type = "button";
+    b.setAttribute("aria-pressed", k === secili); b.addEventListener("click", () => sec(k)); return b; });
+}
+function kayitlar() {
+  const s = t(), kap = $("#suz");
+  let giris = kap.querySelector("input");
+  if (!giris) { giris = h("input"); giris.type = "search"; giris.addEventListener("input", () => { ara = giris.value; adet = innerWidth < 700 ? 5 : 10; acik = -1; tablo(); }); kap.append(giris); }
+  giris.placeholder = s.ara; giris.setAttribute("aria-label", s.ara); giris.value = ara;
+  kap.querySelectorAll("button").forEach(b => b.remove());
+  kap.prepend(...dugmeler(kap, s.f, suz, k => D.artislar.filter(SUZ[k]).length, k => { suz = k; adet = innerWidth < 700 ? 5 : 10; acik = -1; kayitlar(); }));
+  tablo();
+}
+function tablo() {
+  const s = t(), q = ara.trim().toLocaleLowerCase("en");
+  const l = D.artislar.map((a, i) => ({a, i})).filter(x => SUZ[suz](x.a) && (!q || `${x.a.urun} ${x.a.magaza} ${x.a.hafta}`.toLowerCase().includes(q)));
+  const satir = [];
+  for (const {a, i} of l.slice(0, adet)) {
+    const ac = h("button", "ac", a.urun); ac.type = "button"; ac.setAttribute("aria-expanded", i === acik);
+    const urun = h("td", "", ac, h("br"), h("span", "soluk", `${a.magaza}, ${a.hafta}`));
+    const g = h("td", "", a.gerekce[dil] || h("span", "soluk", s.bos));
+    if (a.isaret.includes("P5") && a.gerekce.tr) g.append(h("br"), h("span", "kotu", s.sinif[a.sinif]));
+    const say = (x, ad) => { const c = h("td", "s", String(x)); c.dataset.ad = ad; return c; };
+    const ad = k => dil === "en" ? EN[k] : TR[k];
+    const ul = h("td", "", a.ulasti ? s.evet : s.hayir); ul.dataset.ad = ad("s4");
+    const hk = h("td", "kotu tek", s[a.hukum]); hk.dataset.ad = ad("s8");
+    const tr = h("tr", "kayit", urun, h("td", "tek", s.par[a.parametre], h("br"), `${a.eski} → ${a.yeni}`), g, ul,
+      say(a.ek_satis, ad("s5")), say(a.kalan, ad("s6")), say(para(a.bagli), ad("s7")), hk);
+    tr.dataset.i = i;
+    tr.addEventListener("click", () => { acik = acik === i ? -1 : i; tablo(); const b = document.querySelector(`tr[data-i="${i}"] .ac`); if (b) b.focus({preventScroll:true}); });
+    satir.push(tr);
+    if (i === acik) { const td = h("td", "", h("ul", "", ...[...a.isaret.map(p => p === "P5" ? `${s.isaret.P5}: ${s.sinif[a.sinif].toLocaleLowerCase(dil)}` : s.isaret[p]), ...s.det(a)].map(x => h("li", "", x)))); td.colSpan = 8; satir.push(h("tr", "ayrinti", td)); }
+  }
+  if (!l.length) { const td = h("td", "", s.yokKayit); td.colSpan = 8; satir.push(h("tr", "", td)); }
+  $("#kayitlar").replaceChildren(...satir);
+  const kalan = l.length - Math.min(adet, l.length), d = $("#daha");
+  d.hidden = kalan <= 0; d.textContent = s.daha(kalan);
+}
+$("#daha").addEventListener("click", () => { adet = 184; tablo(); });
+
+function yaris() {
+  const s = t(), n = D.ozet.vaka;
+  const sat = [...D.modeller.map((m, i) => [i ? m.ad : `${m.ad} (${s.secilen})`, m.dogru, !i]), [s.kurallar, D.ozet.kural_dogru, false]];
+  $("#yaris").replaceChildren(...sat.map(([ad, d, sec]) => { const c = h("span", "cubuk"); c.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < n; i++) c.append(h("i", i < d ? "d" : "")); return h("div", sec ? "secilen" : "", h("b", "", ad), c, h("span", "p", `${d} / ${n}`)); }));
+}
+const SUZ2 = {hepsi:() => true, temiz:v => v.ai === "TEMİZ" && v.ai_dogru, kanitsiz:v => v.ai === "ALARM-kanıtsız", celiski:v => v.ai === "ALARM-çelişki", kalip:v => v.ai === "ALARM-kalıp", yanlis:v => !v.ai_dogru};
+function vakalar() {
+  const s = t(), l = D.vakalar.filter(SUZ2[suz2]);
+  if (!l.some(v => v.id === vaka)) vaka = l[0].id;
+  $("#suz2").replaceChildren(...dugmeler(null, s.f2, suz2, k => D.vakalar.filter(SUZ2[k]).length, k => { suz2 = k; vakalar(); }));
+  $("#liste").replaceChildren(...l.map(v => { const b = h("button", "", h("b", "", v.id), v.gerekce[dil] || s.bos, h("span", "", s.hukum[v.ai])); b.type = "button";
+    b.setAttribute("aria-current", v.id === vaka); b.addEventListener("click", () => { vaka = v.id; const y = $("#liste").scrollTop; vakalar(); $("#liste").scrollTop = y; $("#liste [aria-current=true]").focus({preventScroll:true}); });
+    return h("li", "", b); }));
+  const v = D.vakalar.find(x => x.id === vaka);
+  const notlar = v.notlar.length ? v.notlar.map(n => h("div", `kanit ${n.durum.split(" ")[0]}`, h("p", "", n.metin[dil]),
+    h("p", "not", `${s.kaynak[n.kaynak]}, ${n.tarih}: ${s.durum[n.durum]}`))) : [h("p", "", s.v.yok)];
+  const hk = (ad, metin, dogru) => h("div", "", h("dt", "", ad), h("dd", dogru === undefined ? "" : dogru ? "iyi" : "kotu", metin, ...(dogru === undefined ? [] : [h("small", "", dogru ? s.v.dogru : s.v.yanlis)])));
+  $("#vaka").replaceChildren(
+    h("p", "not", `${v.id}, ${s.urun(v.urun)}, ${v.hafta}. ${s.par[v.parametre]} ${v.eski} → ${v.yeni}`),
+    h("div", "", h("p", "etiket", s.v.yazdi), h("p", "soz", v.gerekce[dil] || s.bos)),
+    h("div", "", h("p", "etiket", s.v.kanit), ...notlar),
+    h("dl", "hukumler", hk(s.v.ai, s.hukum[v.ai], v.ai_dogru), hk(s.v.kural, v.kural === "TEMİZ" ? s.kabul : s.hukum[v.kural], v.kural_dogru), hk(s.v.beklenen, s.hukum[v.beklenen])),
+    h("p", "not", v.aciklama[dil]));
+}
+function yapim() {
+  const s = t();
+  $("#adimlar").replaceChildren(...s.adimlar.map(([b, m]) => h("li", "", h("div", "", h("h3", "", b), h("p", "", m)))));
+  const sat = ([b, m]) => { const p = m.match(/^<a>(.*)<\/a>(.*)$/); const td = h("td", "");
+    if (p) { const a = h("a", "", p[1]); a.href = "/health"; td.append(a, p[2]); } else td.append(m); return h("tr", "", h("td", "", b), td); };
+  $("#ops").replaceChildren(...s.ops.map(sat));
+  $("#sec").replaceChildren(...s.sec.map(sat));
+  $("#kunye").textContent = s.kunye(document.body.dataset.barindirma, document.body.dataset.surum);
+}
+function ciz() {
+  document.documentElement.lang = dil;
+  document.querySelectorAll("[data-i]").forEach(e => e.textContent = dil === "en" ? EN[e.dataset.i] : TR[e.dataset.i]);
+  document.querySelectorAll("[data-ia]").forEach(e => e.setAttribute("aria-label", dil === "en" ? ENA[e.dataset.ia] : TR[e.dataset.ia]));
+  document.querySelectorAll("[data-dil]").forEach(b => b.setAttribute("aria-pressed", b.dataset.dil === dil));
+  if (LAMBDA) $("[data-i=yig]").textContent += ", AWS Lambda";
+  yapim(); if (D) { raflar(); kayitlar(); yaris(); vakalar(); }
+}
+document.querySelectorAll("[data-dil]").forEach(b => b.addEventListener("click", () => { dil = b.dataset.dil;
+  history.replaceState(null, "", (dil === "tr" ? "?lang=tr" : location.pathname) + location.hash); ciz(); }));
+if (new URLSearchParams(location.search).get("lang") === "tr") dil = "tr";
+ciz();
+fetch("/demo.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => { D = d; ciz(); })
+  .catch(() => { $("#oku").textContent = dil === "en" ? "The records did not load. Reload the page to try again." : "Kayıtlar yüklenemedi. Tekrar denemek için sayfayı yenile."; });
+})();
+</script>
+</body>
+</html>
