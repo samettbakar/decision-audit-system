@@ -1,9 +1,9 @@
-"""GitHub Pages sürümü: aynı index.html ve demo.json'dan sunucusuz sayfa üretir, sonra ürettiğini sınar.
+"""GitHub Pages sürümü: aynı index.html ve data.json'dan sunucusuz sayfa üretir, sonra ürettiğini sınar.
 
   python3 sayfa_uret.py <klasör>           sayfayı üretir ve sınar; bir kontrol kalırsa çıkış kodu 1
   python3 sayfa_uret.py --canli <link>     yayındaki sayfayı dışarıdan sınar
 
-index.html ve demo.json değişmez. Yalnız barındırmaya bağlı cümleler değiştirilir; biri bulunamazsa üretim durur.
+index.html ve data.json değişmez. Yalnız barındırmaya bağlı cümleler değiştirilir; biri bulunamazsa üretim durur.
 """
 
 import hashlib
@@ -19,11 +19,11 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import app
-import test_demo as td
+import test_site as td
 
-ADRES = os.environ.get("DEMO_ADRES", "https://samettbakar.github.io/decision-audit-system").rstrip("/")
-SURUM = os.environ.get("DEMO_SURUM", "yerel")
-DOSYALAR = {"index.html", "demo.json", "health.json", "ikon.svg", "onizleme.png", "font/archivo-latin.woff2",
+ADRES = os.environ.get("SITE_ADRES", "https://samettbakar.github.io/decision-audit-system").rstrip("/")
+SURUM = os.environ.get("SITE_SURUM", "yerel")
+DOSYALAR = {"index.html", "data.json", "health.json", "ikon.svg", "onizleme.png", "font/archivo-latin.woff2",
             "font/archivo-latin-ext.woff2", "font/OFL.txt"}
 
 # (eski, yeni, kaç kez geçmeli). Sayı tutmazsa üretim durur: sayfada yanlış barındırma bilgisi kalmaz.
@@ -33,7 +33,7 @@ DEGISIM = [
     ("{{SURUM}}", SURUM, 1),
     ('href="/ikon.svg"', 'href="ikon.svg"', 1),
     ("url(/font/", "url(font/", 2),
-    ('fetch("/demo.json")', 'fetch("demo.json")', 1),
+    ('fetch("/data.json")', 'fetch("data.json")', 1),
     ('a.href = "/health"', 'a.href = "health.json"', 1),
     ('textContent += ", AWS Lambda"', 'textContent += ", GitHub Actions"', 1),
     ("if (LAMBDA) $(", "$(", 1),
@@ -47,10 +47,10 @@ DEGISIM = [
      "GitHub Actions recounts the results from the records before every release and stops if one figure on this page changes.", 1),
     ("Docker paketi hazırlanırken sonuçlar kayıtlardan yeniden sayılır; bu sayfadaki bir rakam bile değişirse paket oluşmaz.",
      "GitHub Actions her yayından önce sonuçları kayıtlardan yeniden sayar; bu sayfadaki bir rakam bile değişirse yayın durur.", 1),
-    ("Direct dependencies and the Docker base image are pinned. This demo runs on the Python standard library only.",
-     "Direct dependencies, the Docker base image and the GitHub Actions steps are pinned. This demo is built with the Python standard library only.", 1),
-    ("Doğrudan bağımlılıkların ve Docker taban paketinin sürümü sabit. Bu demo yalnız Python standart kütüphanesiyle çalışır.",
-     "Doğrudan bağımlılıkların, Docker taban paketinin ve GitHub Actions adımlarının sürümü sabit. Bu demo yalnız Python standart kütüphanesiyle üretilir.", 1),
+    ("Direct dependencies and the Docker base image are pinned. This page runs on the Python standard library only.",
+     "Direct dependencies, the Docker base image and the GitHub Actions steps are pinned. This page is built with the Python standard library only.", 1),
+    ("Doğrudan bağımlılıkların ve Docker taban paketinin sürümü sabit. Bu sayfa yalnız Python standart kütüphanesiyle çalışır.",
+     "Doğrudan bağımlılıkların, Docker taban paketinin ve GitHub Actions adımlarının sürümü sabit. Bu sayfa yalnız Python standart kütüphanesiyle üretilir.", 1),
 ]
 
 
@@ -71,22 +71,22 @@ def uret(hedef):
     (hedef / "font").mkdir(exist_ok=True)
     (hedef / "index.html").write_text(sayfa(), encoding="utf-8")
     (hedef / "ikon.svg").write_bytes(app.IKON)
-    for ad in ("demo.json", "onizleme.png", "font/archivo-latin.woff2", "font/archivo-latin-ext.woff2", "font/OFL.txt"):
+    for ad in ("data.json", "onizleme.png", "font/archivo-latin.woff2", "font/archivo-latin-ext.woff2", "font/OFL.txt"):
         shutil.copyfile(HERE / ad, hedef / ad)
     (hedef / "health.json").write_text(json.dumps(
         {"status": "ok", "version": SURUM, "data_sha256": app.VERI_OZETI, "live_ai_calls": False, "read_only": True,
-         "hosting": "GitHub Pages", "release_log": os.environ.get("DEMO_KAYIT", "")}, indent=1), encoding="utf-8")
+         "hosting": "GitHub Pages", "release_log": os.environ.get("SITE_KAYIT", "")}, indent=1), encoding="utf-8")
 
 
 def sina(hedef):
-    veri = json.loads((hedef / "demo.json").read_text(encoding="utf-8"))
+    veri = json.loads((hedef / "data.json").read_text(encoding="utf-8"))
     html = (hedef / "index.html").read_text(encoding="utf-8")
     td.sayilar(veri)
     td.ekran(html, veri)
     print("3. Üretilen sayfa doğru mu")
     dosyalar = {str(p.relative_to(hedef)): p.read_bytes() for p in hedef.rglob("*") if p.is_file()}
     td.kontrol("yalnız izin verilen dosyalar", set(dosyalar) == DOSYALAR, sorted(set(dosyalar) ^ DOSYALAR) or f"{len(dosyalar)} dosya")
-    td.kontrol("veri kaynağıyla birebir aynı", hashlib.sha256(dosyalar["demo.json"]).hexdigest() == app.VERI_OZETI)
+    td.kontrol("veri kaynağıyla birebir aynı", hashlib.sha256(dosyalar["data.json"]).hexdigest() == app.VERI_OZETI)
     td.kontrol("AWS ya da doldurulmamış alan kalmadı", not re.search(r"\{\{|Local preview|Yerel önizleme", html) and "GitHub Pages" in html)
     td.kontrol("kök adrese bağlı yol yok", not re.search(r'(?:href|src|url|fetch)(?:="|\(|\(")/(?!/)|a\.href = "/', html))
     td.kontrol("içerik kuralı sayfada, dış kaynak kapalı", html.index("default-src 'none'") < html.index("<style>"))
@@ -116,7 +116,7 @@ def canli(link):
         if saglik and SURUM in ("yerel", saglik["version"]):
             break
         time.sleep(10)
-    veri = json.loads(ac("/demo.json")[2])
+    veri = json.loads(ac("/data.json")[2])
     html = ac("/")[2].decode()
     td.sayilar(veri)
     td.ekran(html, veri)
@@ -124,7 +124,7 @@ def canli(link):
     td.kontrol("yayındaki veri bu klasördekiyle aynı", saglik.get("data_sha256") == app.VERI_OZETI, f"sürüm {saglik.get('version')}")
     if SURUM != "yerel":
         td.kontrol("yayındaki sürüm bu sürüm", saglik.get("version") == SURUM)
-    yazma = {m: ac("/demo.json", m)[0] for m in ("POST", "PUT", "DELETE")}
+    yazma = {m: ac("/data.json", m)[0] for m in ("POST", "PUT", "DELETE")}
     td.kontrol("yazma denemeleri reddedildi", all(400 <= k < 500 for k in yazma.values()), yazma)
     gorsel = re.search(r'property="og:image" content="([^"]+)"', html).group(1)
     durum, tur, govde = ac(gorsel[len(link):]) if gorsel.startswith(link) else (0, "", b"")

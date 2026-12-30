@@ -2,9 +2,9 @@
 *
 !app.py
 !index.html
-!demo.json
+!data.json
 !onizleme.png
 !font/archivo-latin.woff2
 !font/archivo-latin-ext.woff2
 !font/OFL.txt
-!test_demo.py
+!test_site.py

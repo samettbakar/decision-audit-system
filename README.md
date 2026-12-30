@@ -2,7 +2,7 @@
 
 Independent project, working prototype · November–December 2026 · [Türkçe](README.tr.md)
 
-**[Live demo](https://samettbakar.github.io/decision-audit-system/)**
+**[See it live](https://samettbakar.github.io/decision-audit-system/)**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/decision-audit-dark.svg">
@@ -37,13 +37,13 @@ I used 36 weeks of public data from 40 footwear and apparel stores. Sales, stock
 
 ## LLMOps & security
 
-The AI agent is working: it audited 56 test cases and judged 55 correctly. The [live demo](https://samettbakar.github.io/decision-audit-system/) shows the recorded results of those runs.
+The AI agent is working: it audited 56 test cases and judged 55 correctly. The [live page](https://samettbakar.github.io/decision-audit-system/) shows the recorded results of those runs.
 
 - **Release gate:** Before every release, GitHub Actions recounts the figures, tests read-only access and scans for keys. If a check fails, nothing is published.
 - **Live check:** After every release, the figures are recounted on the live page.
 - **Traceability:** Each release shows its version, data fingerprint and test log.
 - **Model on record:** gemini-3.8-flash, temperature 0, about 431 tokens per case. A model change means running the 56 cases again.
-- **Security:** My own assessment against the OWASP Top 10 for LLM applications is on the demo page.
+- **Security:** My own assessment against the OWASP Top 10 for LLM applications is on the live page.
 - **AWS:** I built and tested the AWS Lambda package; AWS deployment is in progress.
 
 ## My role

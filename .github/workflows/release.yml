@@ -1,21 +1,21 @@
-# Release gate for the Decision Audit System demo.
+# Release gate for the Decision Audit System.
 # Nothing is published unless every check passes: the figures are recounted from the records,
 # write attempts are rejected, and the files are scanned for keys. The live page is checked again after release.
-name: Release demo
+name: Release
 
 on:
   push:
     branches: [main]
-    paths: ["demo/**", ".github/workflows/release-demo.yml"]
+    paths: ["site/**", ".github/workflows/release.yml"]
   pull_request:
-    paths: ["demo/**", ".github/workflows/release-demo.yml"]
+    paths: ["site/**", ".github/workflows/release.yml"]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: release-demo-${{ github.ref }}
+  group: release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -28,13 +28,13 @@ jobs:
         with:
           persist-credentials: false
       - name: Recount figures, test read-only access, scan for keys
-        run: python3 demo/test_demo.py
+        run: python3 site/test_site.py
       - name: Run the same gate inside the Docker build
-        run: docker build --build-arg SURUM="${GITHUB_SHA::7}" -t decision-audit-demo demo
+        run: docker build --build-arg SURUM="${GITHUB_SHA::7}" -t decision-audit site
       - name: Build and test the page
         env:
-          DEMO_KAYIT: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: DEMO_SURUM="${GITHUB_SHA::7}" python3 demo/sayfa_uret.py _site
+          SITE_KAYIT: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: SITE_SURUM="${GITHUB_SHA::7}" python3 site/sayfa_uret.py _site
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: github.event_name != 'pull_request'
         with:
@@ -70,4 +70,4 @@ jobs:
       - name: Recount figures and test read-only access on the live page
         env:
           LIVE_URL: ${{ needs.publish.outputs.url }}
-        run: DEMO_SURUM="${GITHUB_SHA::7}" python3 demo/sayfa_uret.py --canli "$LIVE_URL"
+        run: SITE_SURUM="${GITHUB_SHA::7}" python3 site/sayfa_uret.py --canli "$LIVE_URL"

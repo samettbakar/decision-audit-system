@@ -1,8 +1,8 @@
-"""Demo testi ve sürüm kapısı: sayılar, salt okunurluk, anahtar taraması. Bir kontrol kalırsa çıkış kodu 1.
+"""Site testi ve sürüm kapısı: sayılar, salt okunurluk, anahtar taraması. Bir kontrol kalırsa çıkış kodu 1.
 
-  python3 bulut-demo/test_demo.py                  yerel klasör (varsa ../.env içindeki gerçek anahtarları da arar)
+  python3 site/test_site.py                  yerel klasör (varsa ../.env içindeki gerçek anahtarları da arar)
   docker build                                     aynı test paketin içinde koşar; kalırsa paket oluşmaz
-  python3 bulut-demo/test_demo.py --canli <link>   yayındaki demoyu dışarıdan sınar
+  python3 site/test_site.py --canli <link>   yayındaki sayfayı dışarıdan sınar
 """
 
 import base64
@@ -17,7 +17,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 PAKET = Path(os.environ.get("PAKET", HERE))
-ICERIK = {"app.py", "index.html", "demo.json", "onizleme.png", "font/archivo-latin.woff2",
+ICERIK = {"app.py", "index.html", "data.json", "onizleme.png", "font/archivo-latin.woff2",
           "font/archivo-latin-ext.woff2", "font/OFL.txt"}
 BEKLENEN = {"artış": 184, "ek satış": 0, "ulaşan": 72, "ulaşmayan": 112, "adet": 160, "bağlı para ($)": 7275,
             "AI doğru": 55, "vaka": 56, "sabit kural doğru": 26}
@@ -75,7 +75,7 @@ def istek(app, metot, yol, basliklar=None):
 
 
 def salt_okunur():
-    print("3. Demo üzerinden veri değiştirilemiyor mu")
+    print("3. Sayfa üzerinden veri değiştirilemiyor mu")
     sys.path.insert(0, str(PAKET))
     import io
     from contextlib import redirect_stdout
@@ -83,18 +83,18 @@ def salt_okunur():
     once = {p: hashlib.sha256((PAKET / p).read_bytes()).hexdigest() for p in ICERIK}
     gunluk = io.StringIO()
     with redirect_stdout(gunluk):
-        yazma = {m: istek(app, m, "/demo.json")[0] for m in ("POST", "PUT", "PATCH", "DELETE", "OPTIONS")}
-        kacak = {y: istek(app, "GET", y)[0] for y in ("/.env", "/../.env", "/%2e%2e/.env", "/app.py", "/fva.db", "/demo.json/", "/.git/config")}
+        yazma = {m: istek(app, m, "/data.json")[0] for m in ("POST", "PUT", "PATCH", "DELETE", "OPTIONS")}
+        kacak = {y: istek(app, "GET", y)[0] for y in ("/.env", "/../.env", "/%2e%2e/.env", "/app.py", "/fva.db", "/data.json/", "/.git/config")}
         s1, b1, sayfa = istek(app, "GET", "/")
-        s2, _, veri = istek(app, "GET", "/demo.json")
-        s3, b3, sikisik = istek(app, "GET", "/demo.json", {"accept-encoding": "gzip"})
+        s2, _, veri = istek(app, "GET", "/data.json")
+        s3, b3, sikisik = istek(app, "GET", "/data.json", {"accept-encoding": "gzip"})
         s4, _, saglik = istek(app, "GET", "/health")
         istek(app, "GET", "/gizli-soru?ad=samet")
     kontrol("yazma denemeleri reddedildi", set(yazma.values()) == {405}, yazma)
     kontrol("dosya kaçırma denemeleri reddedildi", set(kacak.values()) == {404}, f"{len(kacak)} yol, hepsi 404")
     kontrol("sayfa, veri ve sağlık kontrolü açılıyor", (s1, s2, s3, s4) == (200,) * 4)
-    kontrol("sunulan veri dosyayla birebir aynı", hashlib.sha256(veri).hexdigest() == once["demo.json"] and gzip.decompress(sikisik) == veri)
-    kontrol("sağlık kontrolü verinin parmak izini veriyor", json.loads(saglik)["veri_sha256"] == once["demo.json"])
+    kontrol("sunulan veri dosyayla birebir aynı", hashlib.sha256(veri).hexdigest() == once["data.json"] and gzip.decompress(sikisik) == veri)
+    kontrol("sağlık kontrolü verinin parmak izini veriyor", json.loads(saglik)["veri_sha256"] == once["data.json"])
     kontrol("denemelerden sonra dosyalar değişmedi", all(hashlib.sha256((PAKET / p).read_bytes()).hexdigest() == h for p, h in once.items()))
     kontrol("güvenlik başlıkları var, dış kaynak kapalı", "default-src 'none'" in b1["content-security-policy"] and b1["x-content-type-options"] == "nosniff")
     kontrol("paylaşım görseli tam adresle", b'content="https://ornek.lambda-url.on.aws/onizleme.png"' in sayfa and b"{{" not in sayfa)
@@ -109,7 +109,7 @@ def anahtar():
     dosyalar = [p for p in PAKET.rglob("*") if p.is_file() and "__pycache__" not in p.parts]
     if PAKET != HERE:
         kontrol("pakette yalnız izin verilen dosyalar", {str(p.relative_to(PAKET)) for p in dosyalar} == ICERIK, f"{len(dosyalar)} dosya")
-    bulunan = [p.name for p in dosyalar if p.name != "test_demo.py" and ANAHTAR.search(p.read_bytes())]
+    bulunan = [p.name for p in dosyalar if p.name != "test_site.py" and ANAHTAR.search(p.read_bytes())]
     kontrol("bilinen anahtar biçimi yok", not bulunan, bulunan or f"{len(dosyalar)} dosya tarandı")
     env = HERE.parent / ".env"
     if env.exists():
@@ -130,20 +130,20 @@ def canli(link):
                 return r.status, r.read()
         except urllib.error.HTTPError as e:
             return e.code, b""
-    veri = ac("/demo.json")[1]
+    veri = ac("/data.json")[1]
     sayilar(json.loads(veri))
     ekran(ac("/")[1].decode(), json.loads(veri))
     print("3. Canlıda veri değiştirilemiyor mu")
-    kontrol("yazma denemeleri reddedildi", {ac("/demo.json", m)[0] for m in ("POST", "PUT", "DELETE")} == {405})
+    kontrol("yazma denemeleri reddedildi", {ac("/data.json", m)[0] for m in ("POST", "PUT", "DELETE")} == {405})
     s = json.loads(ac("/health")[1])
-    kontrol("yayındaki veri bu klasördekiyle aynı", s["veri_sha256"] == hashlib.sha256((HERE / "demo.json").read_bytes()).hexdigest(), f"{s['barindirma']}, sürüm {s['surum']}")
+    kontrol("yayındaki veri bu klasördekiyle aynı", s["veri_sha256"] == hashlib.sha256((HERE / "data.json").read_bytes()).hexdigest(), f"{s['barindirma']}, sürüm {s['surum']}")
 
 
 def main():
     if len(sys.argv) == 3 and sys.argv[1] == "--canli":
         canli(sys.argv[2])
     else:
-        veri = json.loads((PAKET / "demo.json").read_text(encoding="utf-8"))
+        veri = json.loads((PAKET / "data.json").read_text(encoding="utf-8"))
         sayilar(veri)
         ekran((PAKET / "index.html").read_text(encoding="utf-8"), veri)
         salt_okunur()

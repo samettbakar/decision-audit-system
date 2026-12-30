@@ -2,7 +2,7 @@
 
 Bağımsız proje, çalışan prototip · Kasım–Aralık 2026 · [English](README.md)
 
-**[Canlı demo](https://samettbakar.github.io/decision-audit-system/?lang=tr)**
+**[Canlı hâlini gör](https://samettbakar.github.io/decision-audit-system/?lang=tr)**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/decision-audit-dark.svg">
@@ -37,13 +37,13 @@ Perakendede 10 yılı aşkın deneyimim var; bu değişiklikleri ben de yapıyor
 
 ## LLMOps ve güvenlik
 
-AI aracı çalışıyor: 56 test vakasını denetledi, 55'inde doğru karar verdi. [Canlı demo](https://samettbakar.github.io/decision-audit-system/?lang=tr) bu çalışmaların kayıtlı sonuçlarını gösterir.
+AI aracı çalışıyor: 56 test vakasını denetledi, 55'inde doğru karar verdi. [Canlı sayfa](https://samettbakar.github.io/decision-audit-system/?lang=tr) bu çalışmaların kayıtlı sonuçlarını gösterir.
 
 - **Sürüm kapısı:** Her yayından önce GitHub Actions sayıları yeniden sayar, yazma denemelerini sınar ve anahtar arar. Bir kontrol kalırsa yayın durur.
 - **Canlı kontrol:** Her yayından sonra sayılar canlı sayfada yeniden sayılır.
 - **İzlenebilirlik:** Her sürümün numarası, veri parmak izi ve test kaydı görünür.
 - **Kayıtlı model:** gemini-3.8-flash, sıcaklık 0, vaka başına yaklaşık 431 token. Model değişirse 56 vaka yeniden çalıştırılır.
-- **Güvenlik:** OWASP LLM Top 10'a göre kendi değerlendirmem demo sayfasında.
+- **Güvenlik:** OWASP LLM Top 10'a göre kendi değerlendirmem canlı sayfada.
 - **AWS:** AWS Lambda paketini hazırlayıp test ettim, AWS'ye geçiş sürüyor.
 
 ## Rolüm

@@ -1,4 +1,4 @@
-"""Decision Audit System: salt okunur bulut demosu (AWS Lambda + yerel).
+"""Decision Audit System: salt okunur bulut sürümü (AWS Lambda + yerel).
 
 Kayıtlı sonuçları gösterir. Veritabanı, AI çağrısı, form ve yazma yolu yoktur: yalnız GET / HEAD, yalnız aşağıdaki
 sabit yollar. Dosyalar açılışta bir kez belleğe okunur; istekten gelen hiçbir metin dosya yolu olarak kullanılmaz.
@@ -18,12 +18,12 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SURUM = os.environ.get("DEMO_SURUM", "yerel")
+SURUM = os.environ.get("SITE_SURUM", "yerel")
 LAMBDA = bool(os.environ.get("AWS_LAMBDA_FUNCTION_NAME"))
 BOLGE = os.environ.get("AWS_REGION", "") if LAMBDA else ""
 
 SAYFA = (HERE / "index.html").read_text(encoding="utf-8")
-VERI = (HERE / "demo.json").read_bytes()
+VERI = (HERE / "data.json").read_bytes()
 OZET = json.loads(VERI)["ozet"]
 VERI_OZETI = hashlib.sha256(VERI).hexdigest()
 
@@ -48,7 +48,7 @@ GUVENLIK = {
 IKON = (b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="#ffc629" stroke="#8f6700" d="M1.5 8.5h6v5h-6zM8.5 8.5h6v5h-6zM5 2.5h6v5H5z"/></svg>')
 DOSYA = {
     "/ikon.svg": ("image/svg+xml", IKON),
-    "/demo.json": ("application/json; charset=utf-8", VERI),
+    "/data.json": ("application/json; charset=utf-8", VERI),
     "/onizleme.png": ("image/png", (HERE / "onizleme.png").read_bytes()),
     "/font/archivo-latin.woff2": ("font/woff2", (HERE / "font" / "archivo-latin.woff2").read_bytes()),
     "/font/archivo-latin-ext.woff2": ("font/woff2", (HERE / "font" / "archivo-latin-ext.woff2").read_bytes()),
@@ -67,7 +67,7 @@ def yanit(metot, yol, alan="", gzip_olur=False):
     """(durum kodu, başlıklar, gövde). Tek giriş noktası; Lambda ve yerel sunucu bunu çağırır."""
     baslik = dict(GUVENLIK)
     if metot not in ("GET", "HEAD"):
-        durum, tur, govde = 405, "text/plain; charset=utf-8", b"Read-only demo: only GET is accepted.\n"
+        durum, tur, govde = 405, "text/plain; charset=utf-8", b"Read-only page: only GET is accepted.\n"
         baslik["allow"] = "GET, HEAD"
     elif yol == "/":
         adres = f"https://{alan}" if ALAN.match(alan or "") else ""
@@ -79,9 +79,9 @@ def yanit(metot, yol, alan="", gzip_olur=False):
         baslik["cache-control"] = "no-store"
     elif yol in DOSYA:
         durum, (tur, govde) = 200, DOSYA[yol]
-        baslik["cache-control"] = "public, max-age=86400" if yol != "/demo.json" else "public, max-age=300"
+        baslik["cache-control"] = "public, max-age=86400" if yol != "/data.json" else "public, max-age=300"
     else:
-        durum, tur, govde = 404, "text/plain; charset=utf-8", b"Not found. Open / for the demo.\n"
+        durum, tur, govde = 404, "text/plain; charset=utf-8", b"Not found. Open / for the page.\n"
     baslik["content-type"] = tur
     if gzip_olur and tur.split(";")[0] in METIN and len(govde) > 1000:
         govde = gzip.compress(govde, 6, mtime=0)
