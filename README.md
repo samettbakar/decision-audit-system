@@ -1,6 +1,6 @@
 # Decision Audit System: Did the stock decision pay off?
 
-Independent project, working prototype · November–December 2026 · [Türkçe](README.tr.md)
+Independent project, live · November–December 2026 · [Türkçe](README.tr.md)
 
 **[See it live](https://samettbakar.github.io/decision-audit-system/)**
 
@@ -48,7 +48,7 @@ The AI agent is working: it audited 56 test cases and judged 55 correctly. The [
 
 ## My role
 
-I defined the problem, the scope and the success criteria, and I made the final decisions. I built the prototype with AI coding tools: Python, SQL, RAG, MCP, Gemini API.
+I defined the problem, the scope and the success criteria, and I made the final decisions. I built the system with AI coding tools: Python, SQL, RAG, MCP, Gemini API.
 
 *Data: Jimmy Smith, "Retail Transactions and Stocks Data", Mendeley Data, CC BY 4.0 ([doi.org/10.17632/27x8mjm8k4.1](https://doi.org/10.17632/27x8mjm8k4.1)).*
 

@@ -1,6 +1,6 @@
 # Decision Audit System: Stok kararı para kazandırdı mı?
 
-Bağımsız proje, çalışan prototip · Kasım–Aralık 2026 · [English](README.md)
+Bağımsız proje, canlı · Kasım–Aralık 2026 · [English](README.md)
 
 **[Canlı hâlini gör](https://samettbakar.github.io/decision-audit-system/?lang=tr)**
 
@@ -48,7 +48,7 @@ AI aracı çalışıyor: 56 test vakasını denetledi, 55'inde doğru karar verd
 
 ## Rolüm
 
-Problemi, kapsamı ve başarı ölçütünü ben belirledim, son kararları ben verdim. Prototipi AI kodlama araçlarıyla kurdum: Python, SQL, RAG, MCP, Gemini API.
+Problemi, kapsamı ve başarı ölçütünü ben belirledim, son kararları ben verdim. Sistemi AI kodlama araçlarıyla kurdum: Python, SQL, RAG, MCP, Gemini API.
 
 *Veri: Jimmy Smith, "Retail Transactions and Stocks Data", Mendeley Data, CC BY 4.0 ([doi.org/10.17632/27x8mjm8k4.1](https://doi.org/10.17632/27x8mjm8k4.1)).*
 
