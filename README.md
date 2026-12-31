@@ -44,7 +44,7 @@ I turned the reason check into an API with its own vector database and monitorin
 - **Monitoring:** Langfuse tracks each model call's latency, tokens, cost estimate and errors, plus the scores of the 56 recorded test results.
 - **Quality:** GitHub Actions runs the full test suite on every push.
 
-Built with Docker in GitHub Codespaces. Code is in a private repository; I'm happy to walk you through it.
+Built with Docker in GitHub Codespaces. The code stays private because it includes the decision engine, the core of this project; I'm glad to walk you through it on a call.
 
 ## LLMOps & security
 

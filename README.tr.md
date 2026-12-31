@@ -44,7 +44,7 @@ Gerekçe kontrolünü, kendi vektör veritabanı ve izlemesi olan bir API'ye dö
 - **İzleme:** Langfuse her model çağrısının süresini, token'ını, tahmini maliyetini ve hatasını, ayrıca kayıtlı 56 test sonucunun skorlarını izler.
 - **Kalite:** GitHub Actions her gönderimde bütün testleri çalıştırır.
 
-GitHub Codespaces'te Docker ile kuruldu. Kod gizli depoda, memnuniyetle gösteririm.
+GitHub Codespaces'te Docker ile kuruldu. Kod, projenin özü olan karar motorunu içerdiği için gizli; bir görüşmede memnuniyetle gösteririm.
 
 ## LLMOps ve güvenlik
 
