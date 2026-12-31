@@ -1,12 +1,12 @@
 # Decision Audit System: Did the stock decision pay off?
 
-Independent project, live · November–December 2026 · [Türkçe](README.tr.md)
+Live system · November–December 2026 · [Türkçe](README.tr.md)
 
 **[See it live](https://samettbakar.github.io/decision-audit-system/)**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/decision-audit-dark.svg">
-  <img src="assets/decision-audit-light.svg" alt="A planner's stock increase is checked twice. Is the reason true? 55 of 56 synthetic test cases judged correctly. Did it sell? 184 simulated increases tied up $7,275. A human makes the final call." width="100%">
+  <img src="assets/decision-audit-light.svg" alt="A planner's stock increase is checked twice. Is the reason true? 55 of 56 test cases judged correctly. Did it sell? 184 simulated increases tied up $7,275. A human makes the final call." width="100%">
 </picture>
 
 ## Where it started
@@ -33,7 +33,7 @@ I asked three AI models "Is the reason for this increase sound?" on 56 cases wri
 
 ## Did it bring sales? The cost test
 
-I used 36 weeks of public data from 40 footwear and apparel stores. Sales, stock, cost and price are real; I added 184 stock increases for the test and derived shipments from stock movements. I measured only increases in this test. None brought extra sales within two weeks. 112 never reached a store. The 72 that did added 160 units that didn't sell and tied up $7,275 at purchase cost. These stores typically already held about 22 weeks of stock.
+I used 36 weeks of real, publicly available data from 40 footwear and apparel stores. Sales, stock, cost and price are real; I added 184 stock increases for the test and derived shipments from stock movements. I measured only increases in this test. None brought extra sales within two weeks. 112 never reached a store. The 72 that did added 160 units that didn't sell and tied up $7,275 at purchase cost. These stores typically already held about 22 weeks of stock.
 
 ## Running as a service
 

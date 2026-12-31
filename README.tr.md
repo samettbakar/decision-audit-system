@@ -1,12 +1,12 @@
 # Decision Audit System: Stok kararı para kazandırdı mı?
 
-Bağımsız proje, canlı · Kasım–Aralık 2026 · [English](README.md)
+Canlı sistem · Kasım–Aralık 2026 · [English](README.md)
 
 **[Canlı hâlini gör](https://samettbakar.github.io/decision-audit-system/?lang=tr)**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/decision-audit-dark.svg">
-  <img src="assets/decision-audit-light.svg" alt="Planlamacının stok artışı iki kez denetlenir. Gerekçe doğru mu? 56 sentetik test vakasının 55'inde doğru karar. Sattı mı? 184 simüle artış 7.275 dolar bağladı. Son kararı insan verir." width="100%">
+  <img src="assets/decision-audit-light.svg" alt="Planlamacının stok artışı iki kez denetlenir. Gerekçe doğru mu? 56 test vakasının 55'inde doğru karar. Sattı mı? 184 simüle artış 7.275 dolar bağladı. Son kararı insan verir." width="100%">
 </picture>
 
 ## Çıkış noktası
@@ -33,7 +33,7 @@ Perakendede 10 yılı aşkın deneyimim var; bu değişiklikleri ben de yapıyor
 
 ## Satış getirdi mi? Maliyet testi
 
-40 ayakkabı ve giyim mağazasının 36 haftalık açık verisini kullandım. Satış, stok, maliyet ve fiyat gerçek; 184 stok artışını test için ekledim, sevkiyatı stok hareketinden türettim. Bu testte yalnız artışları ölçtüm. Hiçbiri iki hafta içinde ek satış getirmedi. 112'si mağazaya ulaşmadı. Ulaşan 72'si satılmayan 160 adet ekledi ve alış maliyetiyle 7.275 dolar bağladı. Bu mağazalarda tipik olarak zaten yaklaşık 22 haftalık stok vardı.
+40 ayakkabı ve giyim mağazasının 36 haftalık, herkese açık gerçek verisini kullandım. Satış, stok, maliyet ve fiyat gerçek; 184 stok artışını test için ekledim, sevkiyatı stok hareketinden türettim. Bu testte yalnız artışları ölçtüm. Hiçbiri iki hafta içinde ek satış getirmedi. 112'si mağazaya ulaşmadı. Ulaşan 72'si satılmayan 160 adet ekledi ve alış maliyetiyle 7.275 dolar bağladı. Bu mağazalarda tipik olarak zaten yaklaşık 22 haftalık stok vardı.
 
 ## Servis olarak çalışıyor
 
