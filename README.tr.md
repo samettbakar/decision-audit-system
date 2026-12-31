@@ -35,6 +35,17 @@ Perakendede 10 yılı aşkın deneyimim var; bu değişiklikleri ben de yapıyor
 
 40 ayakkabı ve giyim mağazasının 36 haftalık açık verisini kullandım. Satış, stok, maliyet ve fiyat gerçek; 184 stok artışını test için ekledim, sevkiyatı stok hareketinden türettim. Bu testte yalnız artışları ölçtüm. Hiçbiri iki hafta içinde ek satış getirmedi. 112'si mağazaya ulaşmadı. Ulaşan 72'si satılmayan 160 adet ekledi ve alış maliyetiyle 7.275 dolar bağladı. Bu mağazalarda tipik olarak zaten yaklaşık 22 haftalık stok vardı.
 
+## Servis olarak çalışıyor
+
+Gerekçe kontrolünü, kendi vektör veritabanı ve izlemesi olan bir API'ye dönüştürdüm.
+
+- **Vektör arama:** Aramayı PostgreSQL + pgvector'e taşıdım, BM25 ile RRF üzerinden birleştirdim; arama yapılan 55 test vakasının tamamında sonuçlar aynı kaldı.
+- **API:** Değişikliği denetleyen, kanıtı getiren ve sağlık kontrolü yapan FastAPI uçları; girdi doğrulama, API anahtarı koruması ve `/docs`. Son söz insanda: servis planlama sistemine hiçbir şey yazmaz.
+- **İzleme:** Langfuse her model çağrısının süresini, token'ını, tahmini maliyetini ve hatasını, ayrıca kayıtlı 56 test sonucunun skorlarını izler.
+- **Kalite:** GitHub Actions her gönderimde bütün testleri çalıştırır.
+
+GitHub Codespaces'te Docker ile kuruldu. Kod gizli depoda, memnuniyetle gösteririm.
+
 ## LLMOps ve güvenlik
 
 AI aracı çalışıyor: 56 test vakasını denetledi, 55'inde doğru karar verdi. [Canlı sayfa](https://samettbakar.github.io/decision-audit-system/?lang=tr) bu çalışmaların kayıtlı sonuçlarını gösterir.
@@ -44,11 +55,11 @@ AI aracı çalışıyor: 56 test vakasını denetledi, 55'inde doğru karar verd
 - **İzlenebilirlik:** Her sürümün numarası, veri parmak izi ve test kaydı görünür.
 - **Kayıtlı model:** gemini-3.8-flash, sıcaklık 0, vaka başına yaklaşık 431 token. Model değişirse 56 vaka yeniden çalıştırılır.
 - **Güvenlik:** OWASP LLM Top 10'a göre kendi değerlendirmem canlı sayfada.
-- **AWS:** AWS Lambda paketini hazırlayıp test ettim, AWS'ye geçiş sürüyor.
+- **AWS:** AWS Lambda paketini hazırlayıp test ettim.
 
 ## Rolüm
 
-Problemi, kapsamı ve başarı ölçütünü ben belirledim, son kararları ben verdim. Sistemi AI kodlama araçlarıyla kurdum: Python, SQL, RAG, MCP, Gemini API.
+Problemi, kapsamı ve başarı ölçütünü ben belirledim, son kararları ben verdim. Sistemi AI kodlama araçlarıyla kurdum: Python, SQL, RAG, pgvector, FastAPI, Langfuse, Docker, MCP, Gemini API.
 
 *Veri: Jimmy Smith, "Retail Transactions and Stocks Data", Mendeley Data, CC BY 4.0 ([doi.org/10.17632/27x8mjm8k4.1](https://doi.org/10.17632/27x8mjm8k4.1)).*
 

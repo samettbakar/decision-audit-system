@@ -35,6 +35,17 @@ I asked three AI models "Is the reason for this increase sound?" on 56 cases wri
 
 I used 36 weeks of public data from 40 footwear and apparel stores. Sales, stock, cost and price are real; I added 184 stock increases for the test and derived shipments from stock movements. I measured only increases in this test. None brought extra sales within two weeks. 112 never reached a store. The 72 that did added 160 units that didn't sell and tied up $7,275 at purchase cost. These stores typically already held about 22 weeks of stock.
 
+## Running as a service
+
+I turned the reason check into an API with its own vector database and monitoring.
+
+- **Vector search:** I moved search to PostgreSQL + pgvector, combined with BM25 through RRF, with identical results on all 55 searched test cases.
+- **API:** FastAPI endpoints to audit a change, retrieve the evidence and check health, with input validation, API key protection and `/docs`. A person keeps the final say: the service never writes to the planning system.
+- **Monitoring:** Langfuse tracks each model call's latency, tokens, cost estimate and errors, plus the scores of the 56 recorded test results.
+- **Quality:** GitHub Actions runs the full test suite on every push.
+
+Built with Docker in GitHub Codespaces. Code is in a private repository; I'm happy to walk you through it.
+
 ## LLMOps & security
 
 The AI agent is working: it audited 56 test cases and judged 55 correctly. The [live page](https://samettbakar.github.io/decision-audit-system/) shows the recorded results of those runs.
@@ -44,11 +55,11 @@ The AI agent is working: it audited 56 test cases and judged 55 correctly. The [
 - **Traceability:** Each release shows its version, data fingerprint and test log.
 - **Model on record:** gemini-3.8-flash, temperature 0, about 431 tokens per case. A model change means running the 56 cases again.
 - **Security:** My own assessment against the OWASP Top 10 for LLM applications is on the live page.
-- **AWS:** I built and tested the AWS Lambda package; AWS deployment is in progress.
+- **AWS:** I built and tested the AWS Lambda package.
 
 ## My role
 
-I defined the problem, the scope and the success criteria, and I made the final decisions. I built the system with AI coding tools: Python, SQL, RAG, MCP, Gemini API.
+I defined the problem, the scope and the success criteria, and I made the final decisions. I built the system with AI coding tools: Python, SQL, RAG, pgvector, FastAPI, Langfuse, Docker, MCP, Gemini API.
 
 *Data: Jimmy Smith, "Retail Transactions and Stocks Data", Mendeley Data, CC BY 4.0 ([doi.org/10.17632/27x8mjm8k4.1](https://doi.org/10.17632/27x8mjm8k4.1)).*
 
